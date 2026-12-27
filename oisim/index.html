@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OISim: Simulated UAV LiDAR and ROV Sonar Inspection of Offshore Jackets</title>
+<meta name="description" content="OISim simulates how a UAV LiDAR and an ROV 3-D sonar capture an offshore jacket platform, producing labelled point clouds with per-point ground-truth error.">
+<style>
+  :root { --ink:#212529; --muted:#5c656d; --navy:#1F3A5F; --uav:#D9480F; --sonar:#0B7285; --line:#dee2e6; --soft:#f4f6f9; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; color:var(--ink); background:#fff; font: 18px/1.65 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .wide { max-width: 1280px; }
+  header { text-align:center; padding: 64px 0 20px; }
+  .eyebrow { letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--sonar); font-size:15px; }
+  h1 { font-size: clamp(30px, 4.2vw, 46px); line-height:1.18; margin: 12px auto 18px; max-width: 900px; color: var(--navy); }
+  .authors { font-size: 20px; margin: 4px 0; }
+  .affil { color: var(--muted); font-size: 16px; margin-bottom: 22px; }
+  .buttons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin: 18px 0 8px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding: 10px 20px; border-radius: 999px; background: var(--ink); color:#fff;
+         text-decoration:none; font-weight:600; font-size:16px; }
+  .btn svg { width:18px; height:18px; fill:currentColor; }
+  .btn.off { background:#adb5bd; cursor:default; }
+  figure { margin: 0; }
+  .bleed { width: min(1260px, 96vw); position: relative; left: 50%; transform: translateX(-50%); }
+  figure img, figure video { width:100%; display:block; border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: 16px; margin-top: 10px; text-align: left; }
+  .tldr { font-size: 19px; text-align:left; margin: 18px auto 0; max-width: 1040px; }
+  .tldr b { color: var(--navy); }
+  section { padding: 40px 0 8px; }
+  h2 { font-size: 30px; color: var(--navy); margin: 0 0 16px; }
+  h3 { font-size: 21px; margin: 26px 0 8px; }
+  p { margin: 0 0 14px; }
+  .abstract { background: var(--soft); border-radius: 12px; padding: 24px 28px; text-align: justify; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid4 { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid4 figcaption { text-align:center; font-weight:600; color: var(--ink); }
+  .vid { background: var(--soft); border-radius: 12px; padding: 10px; }
+  .vid figcaption { text-align:center; }
+  .tag { display:inline-block; padding: 1px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; }
+  .tag.uav { background: var(--uav); } .tag.sonar { background: var(--sonar); }
+  table { width:100%; border-collapse: collapse; font-size: 16.5px; margin: 8px 0 4px; }
+  th, td { text-align:left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); }
+  .stats { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 6px; }
+  .stat { border:1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stat .n { font-size: 26px; font-weight: 800; color: var(--navy); line-height:1.1; }
+  .stat .l { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { border:1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .card h3 { margin-top: 0; }
+  pre { background: #1e2430; color: #e9ecef; padding: 18px 20px; border-radius: 10px; overflow-x: auto; font-size: 15px; line-height: 1.5; position: relative; }
+  .copy { position:absolute; top:10px; right:10px; background:#3b4252; color:#fff; border:0; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:13px; }
+  .robots figure { background: var(--soft); border-radius: 12px; padding: 14px; text-align:center; }
+  .robots img { max-height: 260px; width:auto; max-width:100%; margin: 0 auto; }
+  .robots table { font-size: 15.5px; margin-top: 10px; }
+  .robots td:first-child { color: var(--muted); white-space: nowrap; width: 38%; }
+  ul.lim { padding-left: 22px; } ul.lim li { margin-bottom: 6px; }
+  .note { color: var(--muted); font-size: 16px; }
+  footer { color: var(--muted); font-size: 14.5px; text-align:center; padding: 40px 0 50px; border-top: 1px solid var(--line); margin-top: 40px; }
+  a { color: var(--sonar); }
+  @media (max-width: 820px) { .grid2, .grid4, .stats, .cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid2, .grid4, .stats, .cards { grid-template-columns: 1fr; } body { font-size: 17px; } }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="eyebrow">OISim &middot; research prototype</div>
+  <h1>Physics-Based Simulation of UAV LiDAR and ROV Sonar Inspection of Offshore Jacket Platforms</h1>
+  <div class="authors">Festus B. Ayembilla</div>
+  <!-- affiliation line: add when confirmed -->
+  <div class="affil">&nbsp;</div>
+  <div class="buttons">
+    <a class="btn" href="#method"><svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3V1Zm7 0v3h3M5 7h6M5 9.5h6M5 12h4" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Method</a>
+    <a class="btn" href="#results"><svg viewBox="0 0 16 16"><path d="M2 14V9h3v5M6.5 14V5h3v9M11 14V2h3v12" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>Results</a>
+    <a class="btn" href="#validation"><svg viewBox="0 0 16 16"><path d="M2 8.5 6 12.5 14 3.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Validation</a>
+    <span class="btn off"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H3zM5 4h6M5 6.5h6M5 9h6" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Paper (coming soon)</span>
+  </div>
+</header>
+
+<div class="wrap wide">
+  <figure>
+    <img src="media/teaser_small.jpg" alt="Generated jacket scene, simulated UAV LiDAR and ROV sonar point clouds, semantic labels and per-point error">
+  </figure>
+  <p class="tldr"><b>TL;DR</b> &mdash; OISim simulates how a UAV-borne LiDAR and an ROV-mounted 3-D sonar capture an offshore jacket, including their scan patterns, beam physics, acoustic artefacts and navigation errors. Every simulated point therefore carries both its semantic label and its true position, which real surveys cannot provide.</p>
+</div>
+
+<main class="wrap">
+
+<section>
+  <div class="grid2">
+    <figure class="vid">
+      <video src="media/uav.mp4" poster="media/uav_poster.jpg" autoplay muted loop playsinline></video>
+      <figcaption><span class="tag uav">UAV LiDAR</span> A 3.5-minute orbit mission around the topsides; 5.4 M returns, coloured by height.</figcaption>
+    </figure>
+    <figure class="vid">
+      <video src="media/sonar.mp4" poster="media/sonar_poster.jpg" autoplay muted loop playsinline></video>
+      <figcaption><span class="tag sonar">ROV sonar</span> A 24-station survey of the submerged jacket; 1.7 M points, coloured by signal-to-noise ratio.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Abstract</h2>
+  <div class="abstract">
+    <p>Inspecting an offshore jacket platform requires an aerial survey of the topsides and splash zone and a subsea survey of the submerged structure. Methods that plan these surveys, register their data and measure inspection quantities such as marine-growth thickness must be evaluated against ground truth, yet real surveys rarely provide it. We present OISim, a simulator that reproduces the data-capture process instead of sampling the design model. Above water, a Zenmuse L2-class LiDAR is modelled by exact refraction through its three rotating Risley prisms, with beam-footprint sub-rays, multiple returns, the water surface, and GNSS/INS and path-tracking errors. Below water, a generic scanning-sonar model, configured here as a BV5000-class 3-D scanner, includes the beam pattern and sidelobes, sound speed and absorption, speckle, multipath and ROV drift. Missions for both platforms come from industry patterns and coverage-optimised planners, and scenes come from a parametric generator of Gulf of Mexico template jackets with marine growth and inspection anomalies. Each output point records its class, instance, true position and error, together with flags for acoustic artefacts. The sonar model reproduces the published statistics of a real BV5000 survey to within about 0.5 cm, and the LiDAR scan geometry agrees with HELIOS++ to within 0.5 %. On a generated jacket, the simulator shows that plain ICP registration of sonar stations biases marine-growth thickness by &minus;20 mm and detects only 15 % of cleaning-limit exceedances, whereas a joint, growth-aware registration reduces the bias to +8 &plusmn; 14 mm and raises detection to 75 %.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Pipeline</h2>
+  <figure class="bleed">
+    <img src="media/pipeline.png" alt="Pipeline: scene, plan, sense, data, evaluate; driven from the command line, a Unity VR app or a Blender add-on">
+    <figcaption>The scene supplies labelled geometry; the planner turns inspection goals into a flight path and sonar stations; sensing reproduces each sensor's scan pattern, physics and navigation errors; and the evaluation scores the labelled output against ground truth. Every stage is configured by a JSON file, and a local HTTP server makes the same simulator available to a Unity VR application and a Blender add-on.</figcaption>
+  </figure>
+</section>
+
+<section id="platforms">
+  <h2>Platforms and missions</h2>
+  <p>OISim models two inspection platforms that divide the structure between them at the sea surface. A UAV carrying a survey LiDAR records the topsides, the splash zone and the jacket above water; an ROV carrying a 3-D scanning sonar records the submerged jacket from stationary positions. The vehicle models shown here are generic and illustrative, whereas the sensor parameters follow published datasheets.</p>
+  <div class="grid2 robots">
+    <figure>
+      <img src="media/robot_uav.jpg" alt="Schematic UAV with LiDAR payload">
+      <table>
+        <tr><td>Airframe</td><td>M350-class quadcopter with RTK GNSS/INS</td></tr>
+        <tr><td>LiDAR</td><td>Zenmuse L2-class, 905 nm, non-repetitive Risley scan</td></tr>
+        <tr><td>Scan</td><td>240 kHz pulse rate, 70&deg; &times; 75&deg; field of view, up to 5 returns</td></tr>
+        <tr><td>Accuracy</td><td>2 cm range noise (1&sigma;) at 150 m; beam 0.2 &times; 0.6 mrad</td></tr>
+      </table>
+    </figure>
+    <figure>
+      <img src="media/robot_rov.jpg" alt="Schematic inspection ROV with pan-and-tilt sonar head">
+      <table>
+        <tr><td>Vehicle</td><td>Inspection-class ROV, USBL/DVL navigation</td></tr>
+        <tr><td>Sonar</td><td>BV5000-class 3-D scanner on a pan-and-tilt head</td></tr>
+        <tr><td>Beams</td><td>1.35 MHz; 256 beams of 1&deg; &times; 1&deg; in a 45&deg; fan</td></tr>
+        <tr><td>Range</td><td>1&ndash;30 m with 1.5 cm range resolution</td></tr>
+      </table>
+    </figure>
+  </div>
+  <figure class="bleed" style="margin-top:22px">
+    <img src="media/missions.png" alt="Top view and side elevation of the UAV orbit mission and the 24 sonar stations">
+    <figcaption>The two missions of the results below. The UAV launches from a support vessel 80 m from the jacket and flies four orbits at 8, 16, 26 and 36 m in 3.5 minutes. The ROV scans from 24 stations on three levels: landed on the seabed at &minus;47 m and clamped at &minus;30 m and &minus;12 m, each facing the jacket. Grey points are the simulated data of both sensors.</figcaption>
+  </figure>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <p>Each stage of the pipeline is built from published sensor specifications, physical models and industry practice, and every assumption is recorded with its source. This section summarises the models; the full methodology will accompany the paper.</p>
+
+  <h3>Scenes with known truth</h3>
+  <p>A parametric generator builds template jackets from their legs, batter, bays, bracing pattern (X, diagonal, V, inverted V or chevron), conductors with guide framing, risers, boat landing, anodes and decks. Two archetypes follow documented Gulf of Mexico platforms. Marine growth is modelled as geometry rather than as a material: the submerged surfaces are refined and displaced outward by a thickness field that combines a depth profile, a lognormal spread and spatially correlated patches of hard and soft growth. Inspection anomalies are added in the same way, namely missing members, dents, bends, scour pits and debris. The design surface, the growth thickness and each anomaly are stored as ground truth.</p>
+
+  <h3>UAV LiDAR</h3>
+  <p>The scan pattern is computed by exact vector refraction through three rotating wedge prisms, which reproduces the reference beam directions of HELIOS++ to better than 0.001&deg;. Each pulse is cast as seven sub-rays across its elliptical footprint, so returns from edges mix into the mixed pixels seen in real data, and up to five returns are separated by range. Detection follows the received power of each return and is calibrated to the datasheet range of 250 m at 10 % reflectance. Range noise grows with low signal and with grazing incidence. Near-infrared light does not penetrate water, so the sea surface either returns a point or ends the ray, and no LiDAR point can originate below it. GNSS/INS errors and wind-induced path-tracking errors move each point away from its true position.</p>
+
+  <h3>ROV sonar</h3>
+  <p>The sonar model is generic and is configured from a datasheet; the BV5000-class scanner used here is one of three example configurations. For every ping, a fan of jittered rays samples the main lobe and the sidelobes. The echo of each ray follows the sonar equation for an extended target, with a backscatter law that combines diffuse and specular scattering, sound speed after Mackenzie and absorption after Francois and Garrison. Each surface patch is split into sub-scatterers with random phase, so speckle emerges from their coherent sum. Smooth surfaces add first-order multipath, which produces ghost points near legs and conductors. The signals are then beamformed with a tapered aperture, matched-filtered, and combined with noise and false alarms before detection. Each point is placed on the beam axis in the <i>estimated</i> head pose, as in a real survey, and keeps the scatterer that produced it as ground truth. A detection that the main lobe cannot explain is flagged as a sidelobe or noise artefact.</p>
+
+  <figure class="bleed" style="margin:18px 0">
+    <img src="media/sensors.png" alt="Risley scan pattern over 0.02, 0.1 and 0.5 s; one sonar station's points with multipath ghosts and sidelobe artefacts">
+    <figcaption>(a) The non-repetitive scan pattern of the L2-class LiDAR fills its field of view over time, so point density depends on dwell time. (b) One sonar station clamped at &minus;30 m, coloured by signal-to-noise ratio; red points are multipath ghosts from first-order reflections, and crosses are sidelobe or noise detections with no true scatterer.</figcaption>
+  </figure>
+  <table>
+    <tr><th></th><th><span class="tag uav">UAV LiDAR</span></th><th><span class="tag sonar">ROV 3-D sonar</span></th></tr>
+    <tr><td><b>Scan</b></td><td>Exact 3-prism Risley refraction, 6 channels</td><td>Pan/tilt head, beam pattern, sidelobes</td></tr>
+    <tr><td><b>Physics</b></td><td>Footprint sub-rays, multiple returns, reflectance, water surface</td><td>Sound speed, absorption, speckle, multipath</td></tr>
+    <tr><td><b>Platform</b></td><td>GNSS/INS errors, wind path-tracking</td><td>ROV drift, navigation errors; landed, clamped or hover stations</td></tr>
+    <tr><td><b>Planning</b></td><td>Orbits, facade lanes, coverage-optimised views, PRM + TSP</td><td>Set-cover station planner with registration overlap</td></tr>
+  </table>
+
+  <h3>Mission planning</h3>
+  <p>UAV missions come either from industry patterns, such as orbits and facade lanes, or from a coverage-optimised view planner. The planner predicts the point density that each candidate viewpoint would deliver from the measured angular density of the scan pattern and the simulator's own detection model. It then selects viewpoints greedily until 95 % of the observable surface reaches 400 points/m&sup2;, and routes them through a probabilistic roadmap with a travelling-salesman ordering. Every waypoint is checked against clearance constraints; the orbit mission above has none violated. Sonar stations are chosen in the same spirit: candidate landed, clamped and hovering positions are selected for coverage per unit survey time, subject to enough overlap between stations for registration.</p>
+
+  <h3>Registration and marine-growth measurement</h3>
+  <p>Before thickness can be measured, each sonar station must be registered to the design model, because ROV navigation leaves stations about 25 cm out of place. Point-to-plane ICP against the design model has a specific failure on a fouled structure: growth moves every visible surface toward the sensor, so ICP absorbs the growth layer into the station's translation and removes the quantity to be measured. OISim therefore also evaluates a growth-aware registration. Its residual includes one growth offset per depth band, the offsets are shared by all stations, and all stations are solved jointly with the navigation solution as a prior. Stations on opposite sides of a member see the same growth from opposite directions, so the growth offset can no longer hide in any single station's translation.</p>
+</section>
+
+<section>
+  <h2>Labelled output</h2>
+  <div class="grid4">
+    <figure><img src="media/view_scene.jpg" alt="Scene"><figcaption>Scene</figcaption></figure>
+    <figure><img src="media/view_sensing.jpg" alt="Simulated points"><figcaption>Simulated points</figcaption></figure>
+    <figure><img src="media/view_labels.jpg" alt="Semantic labels"><figcaption>Semantic labels</figcaption></figure>
+    <figure><img src="media/view_error.jpg" alt="Per-point error"><figcaption>Per-point error</figcaption></figure>
+  </div>
+  <p style="margin-top:14px">From left to right: the scene, the simulated points, their semantic labels and their 3-D error against the true surface. Every point stores its class, instance and zone (atmospheric, splash or submerged), its true surface point and error, its range, incidence and signal-to-noise ratio, and flags for multipath and artefacts. The point clouds are written as PLY files that open in CloudCompare.</p>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <p>Because every point carries its true position, the simulator can measure errors that a field survey cannot. On a generated four-leg jacket in 47.9 m of water, the UAV LiDAR reaches a 3-D RMSE of 3.6 cm, whereas the sonar error is dominated by ROV navigation until the stations are registered. The registration method then decides whether marine growth can be measured: plain ICP absorbs the growth layer into its alignment, while a joint registration with one growth offset per depth band recovers it.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">3.6 cm</div><div class="l">UAV LiDAR 3-D RMSE, including GNSS/INS and tracking errors</div></div>
+    <div class="stat"><div class="n">24.8 &rarr; 4.0 cm</div><div class="l">Median sonar point error, from navigation pose to joint registration</div></div>
+    <div class="stat"><div class="n">+8 &plusmn; 14 mm</div><div class="l">Marine-growth thickness error with joint registration</div></div>
+    <div class="stat"><div class="n">0.15 &rarr; 0.75</div><div class="l">Recall of 38 mm growth-limit exceedances, from plain ICP to joint registration</div></div>
+  </div>
+  <figure class="bleed">
+    <img src="media/results.png" alt="Per-point error distributions; growth-thickness error by registration method; exceedance precision and recall">
+    <figcaption>(a) Distribution of per-point error for both sensors. (b) Marine-growth thickness error by registration method (bias &plusmn; standard deviation). (c) Precision and recall of the segments flagged as exceeding the 38 mm limit. Condition labels follow the registration methods described under Method.</figcaption>
+  </figure>
+  <h3 id="validation">Validation</h3>
+  <p>Combined with a physically motivated survey-error model, the sonar model reproduces every published summary statistic of a real BV5000 survey of a navigation lock (Moisan et al.) to within about 0.5 cm, with one inferred parameter. It also predicts the effect of the published tilt-zero correction without fitting. The LiDAR beam directions agree with HELIOS++ to better than 0.001&deg;, and scan geometry and density agree to within 0.5 %.</p>
+  <h3>Limitations</h3>
+  <ul class="lim">
+    <li>Validation against real data covers one sonar experiment, a short-range survey in fresh water. The UAV LiDAR is cross-checked only against another simulator, HELIOS++.</li>
+    <li>The LiDAR prism parameters are HELIOS++ estimates that have not been confirmed against a real Zenmuse L2 point cloud.</li>
+    <li>Acoustic material properties, the sonar link-budget reference and the marine-growth thickness per depth band are assumptions bounded by published sources, not calibrated values.</li>
+    <li>The sea surface is flat, without waves or spray.</li>
+    <li>Generated jackets simplify the conductor framing, decks and topsides; studies of the topsides themselves need a detailed model.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Interactive front-ends</h2>
+  <p>The same simulator can be driven in three ways, all through one local HTTP server, so that studies, interactive mission design and visualisation use identical models and data.</p>
+  <div class="cards">
+    <div class="card"><h3>Command line</h3><p>Plans, flies and evaluates missions from JSON configuration files; used for batch studies, sensitivity analyses and figures.</p></div>
+    <div class="card"><h3>Unity VR</h3><p>Places the user beside the jacket on a Quest headset to position sonar stations and waypoints and to watch scans as they are generated.</p></div>
+    <div class="card"><h3>Blender add-on</h3><p>Loads scenes, represents missions as editable objects, runs simulations live, and renders figures and videos of the results.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>BibTeX</h2>
+<pre id="bib"><button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bibtext').innerText);this.innerText='Copied'">Copy</button><code id="bibtext">@misc{ayembilla2026oisim,
+  author       = {Ayembilla, Festus B.},
+  title        = {{OISim}: Physics-Based Simulation of {UAV} {LiDAR} and {ROV} Sonar
+                  Inspection of Offshore Jacket Platforms},
+  year         = {2026},
+  howpublished = {\url{https://fes-ay.github.io/oisim/}}
+}</code></pre>
+</section>
+
+</main>
+
+<footer class="wrap">
+  All figures and videos are rendered from the simulator on a parametrically generated jacket (own geometry); vehicle models are generic and illustrative, and are drawn enlarged in overview images. The source code is not public at present.
+  Icons: <a href="https://tabler.io/icons">Tabler Icons</a> (MIT).
+</footer>
+
+</body>
+</html>
