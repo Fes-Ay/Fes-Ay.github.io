@@ -144,6 +144,22 @@
     <img src="media/missions.png" alt="Top view and side elevation of the UAV orbit mission and the 24 sonar stations">
     <figcaption>The two missions of the results below. The UAV launches from a support vessel 80 m from the jacket and flies four orbits at 8, 16, 26 and 36 m in 3.5 minutes. The ROV scans from 24 stations on three levels: landed on the seabed at &minus;47 m and clamped at &minus;30 m and &minus;12 m, each facing the jacket. Grey points are the simulated data of both sensors.</figcaption>
   </figure>
+  <h3>Data collection</h3>
+  <div class="grid2 bleed">
+    <figure><img src="media/capture_uav.jpg" alt="UAV on its 26 m orbit with laser beams, the current scan burst and the points recorded so far"></figure>
+    <figure><img src="media/capture_rov.jpg" alt="ROV clamped at minus 12 m with sonar beams, the current pings and the points recorded at this station"></figure>
+  </div>
+  <p class="note" style="margin-top:10px">Both views are rendered from the simulated data. Left: in 0.12 s the Risley prisms trace the petals of the scan pattern across the topsides, and the points already recorded show how the cloud builds up orbit by orbit. Right: the sonar head pans while its 45&deg; fan of beams sweeps the jacket. Each ping adds one vertical line of points per member, and the points are coloured by signal-to-noise ratio.</p>
+  <div class="grid2 bleed" style="margin-top:18px">
+    <figure class="vid">
+      <video src="media/video_uav.mp4" poster="media/video_uav_poster.jpg" autoplay muted loop playsinline controls></video>
+      <figcaption><span class="tag uav">UAV LiDAR</span> The full 3.5-minute orbit mission in 12 seconds. The beams and returns of each 0.12 s burst are drawn as the cloud builds up from the lowest orbit to the highest.</figcaption>
+    </figure>
+    <figure class="vid">
+      <video src="media/video_rov.mp4" poster="media/video_rov_poster.jpg" autoplay muted loop playsinline controls></video>
+      <figcaption><span class="tag sonar">ROV sonar</span> One complete station scan: two 180&deg; pan sweeps at tilts of &minus;20&deg; and +20&deg;, 722 pings in 28 s, shown ping by ping.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section id="method">
@@ -178,8 +194,17 @@
   <p>Before thickness can be measured, each sonar station must be registered to the design model, because ROV navigation leaves stations about 25 cm out of place. Point-to-plane ICP against the design model has a specific failure on a fouled structure: growth moves every visible surface toward the sensor, so ICP absorbs the growth layer into the station's translation and removes the quantity to be measured. OISim therefore also evaluates a growth-aware registration. Its residual includes one growth offset per depth band, the offsets are shared by all stations, and all stations are solved jointly with the navigation solution as a prior. Stations on opposite sides of a member see the same growth from opposite directions, so the growth offset can no longer hide in any single station's translation.</p>
 </section>
 
-<section>
-  <h2>Labelled output</h2>
+<section id="output">
+  <h2>Output data</h2>
+  <figure class="bleed">
+    <img src="media/final_data.jpg" alt="Final UAV LiDAR point cloud coloured by height and final registered sonar point cloud coloured by signal-to-noise ratio">
+    <figcaption>The final point clouds of the two missions at full density. (a) The UAV LiDAR records the topsides, the decks and the jacket above water; the faint disc is the sparse return from the sea surface. (b) After joint registration, the sonar stations combine into one cloud of the submerged jacket, the conductors and the seabed around the legs.</figcaption>
+  </figure>
+  <figure class="vid" style="margin-top:18px">
+    <video src="media/video_final.mp4" poster="media/video_final_poster.jpg" autoplay muted loop playsinline controls></video>
+    <figcaption>The two clouds together: one record of the platform from the topsides to the seabed.</figcaption>
+  </figure>
+  <h3>Labelled output</h3>
   <div class="grid4">
     <figure><img src="media/view_scene.jpg" alt="Scene"><figcaption>Scene</figcaption></figure>
     <figure><img src="media/view_sensing.jpg" alt="Simulated points"><figcaption>Simulated points</figcaption></figure>
