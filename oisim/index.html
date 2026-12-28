@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OISim (Offshore Inspection Simulator): Simulated UAV LiDAR and ROV Sonar Inspection of Offshore Jackets</title>
-<meta name="description" content="OISim (Offshore Inspection Simulator) simulates how a UAV LiDAR and an ROV 3-D sonar capture an offshore jacket platform, producing labelled point clouds with per-point ground-truth error.">
+<meta name="description" content="OISim (Offshore Inspection Simulator) simulates how a UAV LiDAR and an ROV 3D sonar capture an offshore jacket platform, producing labeled point clouds with per-point ground-truth error.">
 <style>
   :root { --ink:#212529; --muted:#5c656d; --navy:#1F3A5F; --uav:#D9480F; --sonar:#0B7285; --line:#dee2e6; --soft:#f4f6f9; }
   * { box-sizing: border-box; }
@@ -80,15 +80,14 @@
     <a class="btn" href="#method"><svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3V1Zm7 0v3h3M5 7h6M5 9.5h6M5 12h4" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Method</a>
     <a class="btn" href="#results"><svg viewBox="0 0 16 16"><path d="M2 14V9h3v5M6.5 14V5h3v9M11 14V2h3v12" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>Results</a>
     <a class="btn" href="#sites"><svg viewBox="0 0 16 16"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>Example sites</a>
-    <a class="btn" href="#validation"><svg viewBox="0 0 16 16"><path d="M2 8.5 6 12.5 14 3.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Validation</a>
-    <span class="btn off"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H3zM5 4h6M5 6.5h6M5 9h6" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Paper (coming soon)</span>
+    <a class="btn" href="#validation"><svg viewBox="0 0 16 16"><path d="M2 8.5 6 12.5 14 3.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Verification</a>
   </div>
 </header>
 
 <div class="wrap wide">
   <figure>
     <img src="media/teaser_small.jpg" alt="Generated jacket scene, simulated UAV LiDAR and ROV sonar point clouds, semantic labels and per-point error">
-    <figcaption><b>Fig. 1.</b> OISim output for a generated Gulf of Mexico four-leg jacket: (a) the labelled scene; (b) simulated UAV LiDAR and ROV sonar point clouds; (c) per-point semantic labels; and (d) per-point 3D error against ground truth. Robots are drawn five times enlarged.</figcaption>
+    <figcaption><b>Fig. 1.</b> OISim output for a generated Gulf of Mexico four-leg jacket: (a) the labeled scene; (b) simulated UAV LiDAR and ROV sonar point clouds; (c) per-point semantic labels; and (d) per-point 3D error against ground truth. Robots are drawn five times enlarged.</figcaption>
   </figure>
   <p class="kw"><b>Keywords:</b> Offshore structures; Structural inspection; Simulation; LiDAR; Underwater sonar; Marine growth; Point cloud; Ground truth</p>
 </div>
@@ -99,11 +98,11 @@
   <div class="grid2">
     <figure class="vid">
       <video src="media/uav.mp4" poster="media/uav_poster.jpg" autoplay muted loop playsinline></video>
-      <figcaption><b>Video 1.</b> Simulated UAV LiDAR orbit mission around the topsides (3.5 min; 5.4 M returns coloured by height).</figcaption>
+      <figcaption><b>Video 1.</b> Simulated UAV LiDAR orbit mission around the topsides (3.5 min; 5.4 M returns colored by height).</figcaption>
     </figure>
     <figure class="vid">
       <video src="media/sonar.mp4" poster="media/sonar_poster.jpg" autoplay muted loop playsinline></video>
-      <figcaption><b>Video 2.</b> Simulated ROV sonar survey of the submerged jacket from 24 stations (1.7 M points coloured by signal-to-noise ratio).</figcaption>
+      <figcaption><b>Video 2.</b> Simulated ROV sonar survey of the submerged jacket from 24 stations (1.7 M points colored by signal-to-noise ratio).</figcaption>
     </figure>
   </div>
 </section>
@@ -111,7 +110,7 @@
 <section>
   <h2>Abstract</h2>
   <div class="abstract">
-    <p>The inspection of offshore jacket platforms relies on two complementary surveys: an aerial survey of the topsides and splash zone, and a subsea survey of the submerged structure. Methods that plan these surveys, register their data, and quantify inspection measures such as marine-growth thickness must be evaluated against ground truth. However, field surveys rarely provide such ground truth, and labelled offshore point clouds remain scarce. To address this need, this study proposes the Offshore Inspection Simulator (OISim), a physics-based simulator that reproduces the data-capture process of Unmanned Aerial Vehicle (UAV) Light Detection and Ranging (LiDAR) and Remotely Operated Vehicle (ROV) sonar rather than sampling the design model. OISim consists of five stages: scene generation, mission planning, sensing, data labelling, and evaluation. Above water, a Zenmuse L2-class LiDAR is modelled through exact refraction in three rotating Risley prisms, beam-footprint sub-rays, multiple returns, sea-surface interaction, and navigation and path-tracking errors. Below water, a generic scanning-sonar model, configured as a BV5000-class 3D scanner, accounts for the beam pattern and sidelobes, sound speed and absorption, speckle, multipath, and ROV navigation errors. Each output point records its semantic class, instance, true position, and error, together with flags for acoustic artefacts. The sonar model reproduced the published statistics of a real BV5000 survey to within approximately 0.5 cm, and the LiDAR scan geometry agreed with the HELIOS++ simulator to within 0.5%. The simulator was demonstrated on a generated Gulf of Mexico four-leg jacket with marine growth and on a third-party platform model. Results showed that conventional Iterative Closest Point (ICP) registration of the sonar stations biased marine-growth thickness by &minus;20 mm and identified only 15% of cleaning-limit exceedances, whereas a joint growth-aware registration reduced the bias to +8 &plusmn; 14 mm and raised the recall to 75%. When used as training data, the simulated scans of six generated jackets enabled a ResPointNet++ network to segment the components of an unseen jacket with a mean intersection over union (mIoU) of 83%, whereas the same network trained on points sampled from the design models reached 58% instead of 90% on the shared classes. When used for pre-training, the simulated scans also raised the mIoU on real industrial LiDAR from 41% to 51% when only one labelled real area was available. Overall, the study provides a ground-truth testbed for developing and evaluating offshore inspection methods before field deployment.</p>
+    <p>Inspection of offshore jacket platforms combines an aerial survey of the topsides and splash zone with a subsea survey of the submerged structure. Methods that plan these surveys, register their data, and measure inspection quantities such as marine-growth thickness must be evaluated against ground truth. However, field surveys rarely provide such ground truth, and labeled offshore point clouds remain scarce. To address this need, this study proposes the Offshore Inspection Simulator (OISim), which simulates the data-capture process of Unmanned Aerial Vehicle (UAV) Light Detection and Ranging (LiDAR) and Remotely Operated Vehicle (ROV) sonar, rather than sampling the design model, and labels every point with its class, true position, and error. The sonar model reproduced the published statistics of a real 3D sonar survey to within approximately 0.5 cm, and the LiDAR scan geometry agreed with the HELIOS++ simulator to within 0.5%. On a generated Gulf of Mexico jacket with marine growth, conventional Iterative Closest Point (ICP) registration of the sonar stations biased the growth thickness by &minus;20 mm, whereas a joint growth-aware registration reduced the bias to +8 mm. When used as training data, the simulated scans enabled a ResPointNet++ network to segment an unseen jacket with a mean intersection over union (mIoU) of 83%, and pre-training on them raised the mIoU on real industrial LiDAR from 41% to 51% when labeled real data were scarce. Overall, OISim provides a ground-truth testbed for developing and evaluating offshore inspection methods before field deployment.</p>
   </div>
 </section>
 
@@ -120,18 +119,25 @@
   <p>This study advances the evaluation of offshore inspection methods by introducing a simulator in which the data of both inspection platforms are generated with known ground truth. The main contributions are:</p>
   <ul class="lim">
     <li>A physics-based simulation framework is introduced that reproduces the data-capture process of UAV LiDAR above water and ROV sonar below water on the same structure, so that both datasets share one ground truth.</li>
-    <li>A generic, datasheet-configurable sonar model is formulated in which speckle, multipath, and sidelobe artefacts emerge from the beam physics, and every detection is either traced to the scatterer that produced it or flagged as an artefact.</li>
+    <li>A generic, datasheet-configurable sonar model is formulated in which speckle, multipath, and sidelobe artifacts emerge from the beam physics, and every detection is either traced to the scatterer that produced it or flagged as an artifact.</li>
     <li>A parametric generator of Gulf of Mexico template jackets with marine growth and inspection anomalies is developed to provide shareable scenes with known geometry, growth thickness, and anomalies.</li>
-    <li>A case-study evaluation is provided to examine how the sonar registration method affects the measurement of marine-growth thickness, demonstrating that the simulator can expose failure modes that cannot be identified from field data alone.</li>
+    <li>A case-study evaluation is provided to examine how the sonar registration method affects the measurement of marine-growth thickness, demonstrating that the simulator can expose failure modes that are difficult to identify from field data alone.</li>
     <li>A segmentation study is provided to examine whether simulated scans are suitable training data for deep component segmentation, whether the sensor simulation is necessary compared with sampling the design models, and whether a network pre-trained on simulated scans transfers to real industrial LiDAR.</li>
   </ul>
+  <h3>Background and existing gaps</h3>
+  <p>Within the cyclic Digital Twin (DT) framework of civil infrastructure, which links data collection, data integration, modeling, simulation, decision-making, and implementation (Nuraliyev and Luleci, 2026), the inspection survey forms the data-collection phase, and the quality of its point clouds limits every later phase. For offshore jackets, these data come from two platforms: UAV LiDAR above water and ROV sonar below water. Simulation can provide the ground truth that such surveys lack. For laser scanning, HELIOS++ (Winiwarter et al., 2022) and BlenSor (Gschwandtner et al., 2011) simulate airborne and terrestrial scanners. For underwater acoustics, HoloOcean (Potokar et al., 2022), Stonefish (Cie&#347;lak, 2019), and the physics-based multibeam simulator of Choi et al. (2021) generate sonar data for robot perception and navigation. Synthetic point clouds of offshore platforms have also been generated from their design (CAD) models to train segmentation networks (Mocialov et al., 2023). The main gaps addressed in this study are:</p>
+  <ul class="lim">
+    <li>Existing sonar simulators mainly target imaging for perception rather than survey-grade 3D point clouds of structures, and they do not typically report the true position and error of each point.</li>
+    <li>Above-water LiDAR and below-water sonar are simulated in separate tools, so that the two datasets of one jacket do not share a common ground truth.</li>
+    <li>Synthetic offshore point clouds are usually generated without a full sensor model, and their suitability as training data compared with scan data has rarely been evaluated quantitatively.</li>
+  </ul>
   <h3>Objectives and scope</h3>
-  <p>This study aims to develop and evaluate a simulator that provides ground-truth-labelled UAV LiDAR and ROV sonar data of offshore jacket platforms. The scope of the present evaluation is limited to fixed template jackets, one LiDAR class (Zenmuse L2), and one sonar class (BV5000-type mechanical 3D scanner), applied to generated and openly available structure models; no physical platform was surveyed. The reported values should therefore be interpreted as case-specific results for the simulated configurations rather than as general performance figures of the sensors or methods.</p>
+  <p>This study aims to develop and evaluate a simulator that provides ground-truth-labeled UAV LiDAR and ROV sonar data of offshore jacket platforms. The scope of the present evaluation is limited to fixed template jackets, one LiDAR class (Zenmuse L2), and one sonar class (BV5000-type mechanical 3D scanner), applied to generated and openly available structure models; no physical platform was surveyed. The reported values should therefore be interpreted as case-specific results for the simulated configurations rather than as general performance figures of the sensors or methods.</p>
 </section>
 
 <section>
   <h2>OISim framework</h2>
-  <p>OISim is organised in five stages (Fig. 2). First, a scene defines the labelled geometry of the structure, including marine growth and anomalies. Second, mission planning converts inspection requirements into a UAV flight path and a set of ROV sonar stations. Third, sensing reproduces the scan pattern, physics, and navigation errors of each sensor along these missions. Fourth, every point is stored with its labels and ground truth. Finally, the evaluation stage compares the output with ground truth to quantify coverage, registration accuracy, marine-growth thickness, and anomaly detection. Each stage is configured through a JSON file, and a local HTTP server exposes the same simulator to a Unity VR application and a Blender add-on.</p>
+  <p>OISim is organized in five stages (Fig. 2). First, a scene defines the labeled geometry of the structure, including marine growth and anomalies. Second, mission planning converts inspection requirements into a UAV flight path and a set of ROV sonar stations. Third, sensing reproduces the scan pattern, physics, and navigation errors of each sensor along these missions. Fourth, every point is stored with its labels and ground truth. Finally, the evaluation stage compares the output with ground truth to quantify coverage, registration accuracy, marine-growth thickness, and anomaly detection. Each stage is configured through a JSON file, and a local HTTP server exposes the same simulator to a Unity VR application and a Blender add-on.</p>
   <figure class="bleed">
     <img src="media/pipeline.png" alt="Pipeline: scene, plan, sense, data, evaluate; driven from the command line, a Unity VR app or a Blender add-on">
     <figcaption><b>Fig. 2.</b> OISim framework: scene, plan, sense, data, and evaluate, together with the three front-ends that access the simulator through a local server.</figcaption>
@@ -140,22 +146,22 @@
 
 <section id="platforms">
   <h2>Inspection platforms and missions</h2>
-  <p>The inspection of a jacket platform was divided at the sea surface between two robotic platforms. A UAV carrying a survey-grade LiDAR captured the topsides, the splash zone, and the jacket above water, whereas an ROV carrying a mechanical 3D scanning sonar captured the submerged jacket from stationary positions. The sensor parameters follow published datasheets; the vehicle models shown below are generic illustrations.</p>
+  <p>The inspection of a jacket platform was divided at the sea surface between two robotic platforms. A UAV carrying a survey-grade LiDAR captured the topsides, the splash zone, and the jacket above water, whereas an ROV carrying a mechanical 3D scanning sonar captured the submerged jacket from stationary positions. The sensor parameters follow published datasheets (DJI, n.d.; Teledyne Marine, n.d.); the vehicle models shown below are generic illustrations.</p>
   <div class="grid2 robots">
     <figure>
       <img src="media/robot_uav.jpg" alt="Schematic UAV with LiDAR payload">
       <table>
-        <tr><td>Airframe</td><td>M350-class quadcopter with RTK GNSS/INS</td></tr>
+        <tr><td>Airframe</td><td>M350-class quadcopter with real-time kinematic (RTK) GNSS/INS</td></tr>
         <tr><td>LiDAR</td><td>Zenmuse L2-class, 905 nm, non-repetitive Risley scan</td></tr>
         <tr><td>Scan</td><td>240 kHz pulse rate, 70&deg; &times; 75&deg; field of view, up to 5 returns</td></tr>
-        <tr><td>Accuracy</td><td>2 cm range noise (1&sigma;) at 150 m; beam 0.2 &times; 0.6 mrad</td></tr>
+        <tr><td>Accuracy</td><td>2 cm range noise (1&sigma;) at 150 m; beam divergence 0.2 &times; 0.6 mrad</td></tr>
       </table>
     </figure>
     <figure>
       <img src="media/robot_rov.jpg" alt="Schematic inspection ROV with pan-and-tilt sonar head">
       <table>
-        <tr><td>Vehicle</td><td>Inspection-class ROV, USBL/DVL navigation</td></tr>
-        <tr><td>Sonar</td><td>BV5000-class 3-D scanner on a pan-and-tilt head</td></tr>
+        <tr><td>Vehicle</td><td>Inspection-class ROV with ultra-short baseline (USBL) and Doppler velocity log (DVL) navigation</td></tr>
+        <tr><td>Sonar</td><td>BV5000-class 3D scanner on a pan-and-tilt head</td></tr>
         <tr><td>Beams</td><td>1.35 MHz; 256 beams of 1&deg; &times; 1&deg; in a 45&deg; fan</td></tr>
         <tr><td>Range</td><td>1&ndash;30 m with 1.5 cm range resolution</td></tr>
       </table>
@@ -163,14 +169,14 @@
   </div>
   <figure class="bleed" style="margin-top:22px">
     <img src="media/missions.png" alt="Top view and side elevation of the UAV orbit mission and the 24 sonar stations">
-    <figcaption><b>Fig. 3.</b> Missions of the case study: (a) top view and (b) side elevation. The UAV launched from a support vessel 80 m from the jacket and flew four orbits at 8, 16, 26, and 36 m above sea level in 3.5 min. The ROV scanned from 24 stations on three levels, landed on the seabed at &minus;47 m and clamped at &minus;30 and &minus;12 m, each facing the jacket. Grey points show the simulated data of both sensors.</figcaption>
+    <figcaption><b>Fig. 3.</b> Missions of the case study: (a) top view and (b) side elevation. The UAV launched from a support vessel 80 m from the jacket and flew four orbits at 8, 16, 26, and 36 m above sea level in 3.5 min. The ROV scanned from 24 stations on three levels, landed on the seabed at &minus;47 m and clamped at &minus;30 and &minus;12 m, each facing the jacket. Gray points show the simulated data of both sensors.</figcaption>
   </figure>
   <h3>Data collection</h3>
   <div class="grid2 bleed">
     <figure><img src="media/capture_uav.jpg" alt="UAV on its 26 m orbit with laser beams, the current scan burst and the points recorded so far"></figure>
     <figure><img src="media/capture_rov.jpg" alt="ROV clamped at minus 12 m with sonar beams, the current pings and the points recorded at this station"></figure>
   </div>
-  <p class="note" style="margin-top:10px"><b>Fig. 4.</b> Simulated data collection. (a, left) UAV LiDAR on its 26 m orbit: within 0.12 s, the rotating Risley prisms trace the petals of the non-repetitive scan pattern across the topsides, while the points recorded during the earlier orbits form the growing cloud. (b, right) ROV sonar clamped at &minus;12 m: as the head pans, the 45&deg; fan of 256 beams sweeps the jacket, and each ping adds one vertical line of points per member, coloured by signal-to-noise ratio.</p>
+  <p class="note" style="margin-top:10px"><b>Fig. 4.</b> Simulated data collection. (a, left) UAV LiDAR on its 26 m orbit: within 0.12 s, the rotating Risley prisms trace the petals of the non-repetitive scan pattern across the topsides, while the points recorded during the earlier orbits form the growing cloud. (b, right) ROV sonar clamped at &minus;12 m: as the head pans, the 45&deg; fan of 256 beams sweeps the jacket, and each ping adds one vertical line of points per member, colored by signal-to-noise ratio.</p>
   <div class="grid2 bleed" style="margin-top:18px">
     <figure class="vid">
       <video src="media/video_uav.mp4" poster="media/video_uav_poster.jpg" autoplay muted loop playsinline controls></video>
@@ -185,59 +191,59 @@
 
 <section id="method">
   <h2>Methodology</h2>
-  <p>This section summarises the models implemented in each stage. The complete formulation, parameter sources, and assumptions are documented in a methodology report that will accompany the paper.</p>
+  <p>This section summarizes the models implemented in each stage. The complete formulation, parameter sources, and assumptions are documented in a methodology report that will accompany the paper.</p>
 
   <h3>Scene generation</h3>
-  <p>Scenes were produced by a parametric generator of template jackets, defined by the number of legs, batter, bay heights, bracing pattern (X, diagonal, V, inverted V, or chevron), conductors with guide framing, risers, boat landing, anodes, and decks. Two archetypes were derived from documented Gulf of Mexico platforms (Bea et al., 1995). Marine growth was modelled as geometry rather than as a surface material: the submerged surfaces were refined and displaced outward by a thickness field that combines a depth profile, a lognormal spread, and spatially correlated patches of hard and soft growth. Inspection anomalies, namely missing members, dents, bends, scour pits, and debris, were introduced in the same manner. The design surface, the growth thickness, and each anomaly were retained as ground truth.</p>
+  <p>Scenes were produced by a parametric generator of template jackets, defined by the number of legs, batter, bay heights, bracing pattern (X, diagonal, V, inverted V, or chevron), conductors with guide framing, risers, boat landing, anodes, and decks. Two archetypes were derived from documented Gulf of Mexico platforms (Bea et al., 1995). Marine growth was modeled as geometry rather than as a surface material: the submerged surfaces were refined and displaced outward by a thickness field that combines a depth profile, a lognormal spread, and spatially correlated patches of hard and soft growth. Inspection anomalies, namely missing members, dents, bends, scour pits, and debris, were introduced in the same manner. The design surface, the growth thickness, and each anomaly were retained as ground truth.</p>
 
   <h3>UAV LiDAR model</h3>
   <p>The scan pattern of the Zenmuse L2-class LiDAR was computed by exact vector refraction through three rotating wedge prisms, reproducing the reference beam directions of HELIOS++ (Winiwarter et al., 2022) to within 0.001&deg;. Each pulse was represented by seven sub-rays across its elliptical footprint, which produces the mixed pixels observed at edges, and up to five returns were separated by range. The detection probability depended on the received power of each return and was calibrated to the datasheet range of 250 m at 10% reflectance, while the range noise increased with decreasing signal and increasing incidence angle. Because near-infrared light does not penetrate water, the sea surface either produced a return or terminated the ray. Finally, Global Navigation Satellite System/Inertial Navigation System (GNSS/INS) errors and wind-induced path-tracking errors were applied to the platform trajectory.</p>
 
   <h3>ROV sonar model</h3>
-  <p>The sonar model is generic and configured from datasheet parameters; the BV5000-class scanner used here is one of three example configurations. For each ping, a fan of jittered rays sampled the main lobe and the sidelobes of the beam pattern. The echo of each ray followed the sonar equation for an extended target, with a backscattering law that combines diffuse and specular components, sound speed after Mackenzie (1981), and absorption after Francois and Garrison (1982). Each insonified patch was represented by sub-scatterers with random phase, so that speckle emerged from their coherent sum, and smooth surfaces contributed first-order multipath. The signals were then beamformed with a tapered aperture, matched-filtered, and combined with noise and false alarms before detection. Each detected point was positioned on the beam axis in the <i>estimated</i> head pose, as in a field survey, and linked to the scatterer that produced it. Detections that the main lobe could not explain were flagged as sidelobe or noise artefacts.</p>
+  <p>The sonar model is generic and configured from datasheet parameters; the BV5000-class scanner used here is one of three example configurations. For each ping, a fan of jittered rays sampled the main lobe and the sidelobes of the beam pattern. The echo of each ray followed the sonar equation for an extended target, with a backscattering law that combines diffuse and specular components, sound speed after Mackenzie (1981), and absorption after Francois and Garrison (1982). Each insonified patch was represented by sub-scatterers with random phase, so that speckle emerged from their coherent sum, and smooth surfaces contributed first-order multipath. The signals were then beamformed with a tapered aperture, matched-filtered, and combined with noise and false alarms before detection. Each detected point was positioned on the beam axis in the <i>estimated</i> head pose, as in a field survey, and linked to the scatterer that produced it. Detections that the main lobe could not explain were flagged as sidelobe or noise artifacts.</p>
   <figure class="bleed" style="margin:18px 0">
-    <img src="media/sensors.png" alt="Risley scan pattern over 0.02, 0.1 and 0.5 s; one sonar station's points with multipath ghosts and sidelobe artefacts">
-    <figcaption><b>Fig. 5.</b> Sensor models. (a) Non-repetitive scan pattern of the L2-class LiDAR after 0.02, 0.1, and 0.5 s; the point density therefore depends on dwell time. (b) Top view of one sonar station clamped at &minus;30 m, coloured by signal-to-noise ratio, with multipath ghosts (red points) and sidelobe or noise detections (crosses).</figcaption>
+    <img src="media/sensors.png" alt="Risley scan pattern over 0.02, 0.1 and 0.5 s; one sonar station's points with multipath ghosts and sidelobe artifacts">
+    <figcaption><b>Fig. 5.</b> Sensor models. (a) Non-repetitive scan pattern of the L2-class LiDAR after 0.02, 0.1, and 0.5 s; the point density therefore depends on dwell time. (b) Top view of one sonar station clamped at &minus;30 m, colored by signal-to-noise ratio, with multipath ghosts (red points) and sidelobe or noise detections (crosses).</figcaption>
   </figure>
-  <p class="note"><b>Table 1.</b> Effects modelled for each sensor and platform.</p>
+  <p class="note"><b>Table 1.</b> Effects modeled for each sensor and platform.</p>
   <table>
-    <tr><th></th><th><span class="tag uav">UAV LiDAR</span></th><th><span class="tag sonar">ROV 3-D sonar</span></th></tr>
-    <tr><td><b>Scan</b></td><td>Exact 3-prism Risley refraction, 6 channels</td><td>Pan/tilt head, beam pattern, sidelobes</td></tr>
+    <tr><th></th><th><span class="tag uav">UAV LiDAR</span></th><th><span class="tag sonar">ROV 3D sonar</span></th></tr>
+    <tr><td><b>Scan</b></td><td>Exact refraction through three Risley prisms</td><td>Pan/tilt head, beam pattern, sidelobes</td></tr>
     <tr><td><b>Physics</b></td><td>Footprint sub-rays, multiple returns, reflectance, water surface</td><td>Sound speed, absorption, speckle, multipath</td></tr>
     <tr><td><b>Platform</b></td><td>GNSS/INS errors, wind path-tracking</td><td>ROV drift, navigation errors; landed, clamped or hover stations</td></tr>
-    <tr><td><b>Planning</b></td><td>Orbits, facade lanes, coverage-optimised views, PRM + TSP</td><td>Set-cover station planner with registration overlap</td></tr>
+    <tr><td><b>Planning</b></td><td>Orbits, facade lanes, coverage-optimized views, probabilistic roadmap, and traveling-salesman routing</td><td>Set-cover station planner with registration overlap</td></tr>
   </table>
   <h3>Mission planning</h3>
-  <p>UAV missions were generated either from industry patterns, such as orbits and facade lanes, or by a coverage-optimised view planner. The planner predicted the point density delivered by each candidate viewpoint from the measured angular density of the scan pattern and the detection model of the simulator. Viewpoints were then selected greedily until 95% of the observable surface reached 400 points/m&sup2;, and were routed through a probabilistic roadmap with a travelling-salesman ordering. All waypoints were verified against clearance constraints, and no violations occurred in the mission reported here. Sonar stations were selected in a similar manner from candidate landed, clamped, and hovering positions, maximising coverage per unit survey time subject to the overlap required for registration.</p>
+  <p>UAV missions were generated either from industry patterns, such as orbits and facade lanes, or by a coverage-optimized view planner. The planner predicted the point density delivered by each candidate viewpoint from the measured angular density of the scan pattern and the detection model of the simulator. Viewpoints were then selected greedily until 95% of the observable surface reached 400 points/m&sup2;, and were routed through a probabilistic roadmap (PRM; Kavraki et al., 1996) with a traveling-salesman problem (TSP) ordering. All waypoints were verified against clearance constraints, and no violations occurred in the mission reported here. Sonar stations were selected in a similar manner from candidate landed, clamped, and hovering positions, maximizing coverage per unit survey time subject to the overlap required for registration.</p>
 
   <h3>Registration and marine-growth measurement</h3>
-  <p>Prior to thickness measurement, each sonar station must be registered to the design model, because ROV navigation errors displaced the stations by approximately 25 cm. Point-to-plane ICP registration against the design model exhibits a specific failure mode on a fouled structure: marine growth moves every visible surface toward the sensor, so ICP absorbs the growth layer into the station translation and thereby removes the quantity to be measured. To address this, a growth-aware registration was formulated in which the residual includes one growth offset per depth band. The offsets are shared by all stations, and all stations are solved jointly with the navigation solution as a prior. Because stations on opposite sides of a member observe the same growth from opposite directions, the growth offset cannot be absorbed into the translation of any single station.</p>
+  <p>Prior to thickness measurement, each sonar station must be registered to the design model, because ROV navigation errors displaced the stations by approximately 25 cm. Point-to-plane ICP registration (Besl and McKay, 1992; Chen and Medioni, 1992) against the design model exhibits a specific failure mode on a fouled structure: marine growth moves every visible surface toward the sensor, so ICP absorbs the growth layer into the station translation and thereby removes the quantity to be measured. To address this, a growth-aware registration was formulated in which the residual includes one growth offset per depth band. The offsets are shared by all stations, and all stations are solved jointly with the navigation solution as a prior. Because stations on opposite sides of a member observe the same growth from opposite directions, the growth offset cannot be absorbed into the translation of any single station.</p>
 </section>
 
 <section id="output">
   <h2>Output data</h2>
   <figure class="bleed">
-    <img src="media/final_data.jpg" alt="Final UAV LiDAR point cloud coloured by height and final registered sonar point cloud coloured by signal-to-noise ratio">
+    <img src="media/final_data.jpg" alt="Final UAV LiDAR point cloud colored by height and final registered sonar point cloud colored by signal-to-noise ratio">
     <figcaption><b>Fig. 6.</b> Final point clouds of the case study at full density. (a) UAV LiDAR returns within 40 m of the jacket, covering the topsides, decks, and jacket above water; the sparse disc is the return from the sea surface. (b) ROV sonar after joint registration, forming a single cloud of the submerged jacket, conductors, and seabed around the legs.</figcaption>
   </figure>
   <figure class="vid" style="margin-top:18px">
     <video src="media/video_final.mp4" poster="media/video_final_poster.jpg" autoplay muted loop playsinline controls></video>
     <figcaption><b>Video 5.</b> Combined final point clouds, from the topsides to the seabed.</figcaption>
   </figure>
-  <h3>Labelled output</h3>
+  <h3>Labeled output</h3>
   <div class="grid4">
     <figure><img src="media/view_scene.jpg" alt="Scene"><figcaption>(a) Scene</figcaption></figure>
     <figure><img src="media/view_sensing.jpg" alt="Simulated points"><figcaption>(b) Simulated points</figcaption></figure>
     <figure><img src="media/view_labels.jpg" alt="Semantic labels"><figcaption>(c) Semantic labels</figcaption></figure>
     <figure><img src="media/view_error.jpg" alt="Per-point error"><figcaption>(d) 3D error</figcaption></figure>
   </div>
-  <p class="note" style="margin-top:14px"><b>Fig. 7.</b> Labelled output for the same view. Each point stores its semantic class, instance, and zone (atmospheric, splash, or submerged); its true surface point and error; its range, incidence angle, and signal-to-noise ratio; and flags for multipath and artefacts. The point clouds are exported in PLY format.</p>
+  <p class="note" style="margin-top:14px"><b>Fig. 7.</b> Labeled output for the same view. Each point stores its semantic class, instance, and zone (atmospheric, splash, or submerged); its true surface point and error; its range, incidence angle, and signal-to-noise ratio; and flags for multipath and artifacts. The point clouds are exported in PLY format.</p>
 </section>
 
 <section id="results">
   <h2>Results</h2>
   <p>The simulator was demonstrated on a generated four-leg Gulf of Mexico jacket in 47.9 m of water with marine growth (Fig. 8). Because every point carries its true position, errors that cannot be measured in a field survey could be quantified directly. The UAV LiDAR achieved a 3D root-mean-square error (RMSE) of 3.6 cm, including GNSS/INS and path-tracking errors, and covered 99.8% of the observable surface at a density of at least 400 points/m&sup2;. The sonar point error was dominated by ROV navigation, with a median of 24.8 cm at the navigated pose, which decreased to 4.0 cm after joint registration.</p>
-  <p>The registration method determined whether marine growth could be measured. Plain ICP biased the thickness by &minus;19.8 &plusmn; 17.7 mm and identified only 15% of the segments exceeding the 38 mm cleaning limit, because the alignment absorbed the growth layer. Adding one growth offset per station reduced the bias to +9.5 &plusmn; 15.5 mm, and the joint growth-aware registration reduced it further to +8.0 &plusmn; 13.9 mm, with a recall of 75% and a precision of 75% for exceedance. For reference, ideal registration to ground truth yielded +4.3 &plusmn; 8.3 mm.</p>
+  <p>The registration method determined whether marine growth could be measured. Plain ICP biased the thickness by &minus;19.8 &plusmn; 17.7 mm and identified only 15% of the segments exceeding the 38 mm design growth thickness of API RP 2A (MCS, 2009), because the alignment absorbed the growth layer. Adding one growth offset per station reduced the bias to +9.5 &plusmn; 15.5 mm, and the joint growth-aware registration reduced it further to +8.0 &plusmn; 13.9 mm, with a recall of 75% and a precision of 75% for exceedance. For reference, ideal registration to ground truth yielded +4.3 &plusmn; 8.3 mm.</p>
   <div class="stats">
     <div class="stat"><div class="n">3.6 cm</div><div class="l">UAV LiDAR 3D RMSE, including GNSS/INS and tracking errors</div></div>
     <div class="stat"><div class="n">24.8 &rarr; 4.0 cm</div><div class="l">Median sonar point error, from navigation pose to joint registration</div></div>
@@ -248,33 +254,33 @@
     <img src="media/results.png" alt="Per-point error distributions; growth-thickness error by registration method; exceedance precision and recall">
     <figcaption><b>Fig. 8.</b> Case-study results. (a) Distribution of per-point 3D error for both sensors. (b) Marine-growth thickness error by registration condition (bias &plusmn; standard deviation), evaluated on 2 m member segments at incidence angles below 30&deg;. (c) Precision and recall of the segments identified as exceeding the 38 mm limit.</figcaption>
   </figure>
-  <h3 id="validation">Validation</h3>
-  <p>The sensor models were validated against published field data and an independent simulator. Combined with a physically motivated survey-error model, the sonar model reproduced all published summary statistics of a real BV5000 survey of a navigation lock (Moisan et al., 2016, 2018) to within approximately 0.5 cm, with one inferred parameter, and predicted the effect of the published tilt-zero correction without fitting. The LiDAR beam directions agreed with HELIOS++ to within 0.001&deg;, and the scan geometry and point density agreed to within 0.5%.</p>
+  <h3 id="validation">Verification and comparison with published data</h3>
+  <p>The sensor models were compared with published field data and verified against an independent simulator. Combined with a physically motivated survey-error model, the sonar model reproduced all published summary statistics of a real BV5000 survey of a navigation lock (Moisan et al., 2016, 2018) to within approximately 0.5 cm after one survey-error parameter was fitted, and predicted the effect of the published tilt-zero correction without fitting. The LiDAR beam directions agreed with HELIOS++ to within 0.001&deg;, and the scan geometry and point density agreed to within 0.5%. Because one parameter was fitted to the same sonar survey, and HELIOS++ is itself a simulator, these results verify the models rather than validate them against independent field data.</p>
 </section>
 
 <section id="sites">
   <h2>Example sites</h2>
-  <p>In addition to the generated jackets, OISim was applied to an openly available third-party model to examine its performance on a detailed platform with complex topsides (Fig. 9). The Morvane-A model, a fictional fixed jacket platform in 40 m of water, was converted into a labelled scene, and marine growth was added. A UAV orbit mission of 4.5 min produced 7.3 M LiDAR returns with a 3D RMSE of 7.8 cm, and a ring of 30 sonar stations on three levels produced 2.2 M points. On this site, plain ICP again biased the marine-growth thickness by &minus;21.3 mm, whereas the joint growth-aware registration reduced the bias to +3.8 &plusmn; 15.5 mm, which indicates that the registration finding is not specific to the generated jacket.</p>
+  <p>In addition to the generated jackets, OISim was applied to an openly available third-party model to examine its performance on a detailed platform with complex topsides (Fig. 9). The Morvane-A model, a fictional fixed jacket platform in 40 m of water, was converted into a labeled scene, and marine growth was added. A UAV orbit mission of 4.5 min produced 7.3 M LiDAR returns with a 3D RMSE of 7.8 cm, and a ring of 30 sonar stations on three levels produced 2.2 M points. On this site, plain ICP again biased the marine-growth thickness by &minus;21.3 mm, whereas the joint growth-aware registration reduced the bias to +3.8 &plusmn; 15.5 mm, which indicates that the registration finding is not specific to the generated jacket.</p>
   <figure class="bleed">
-    <img src="media/site_morvane.jpg" alt="Morvane-A example site: labelled scene and simulated UAV LiDAR and ROV sonar point clouds">
-    <figcaption><b>Fig. 9.</b> Example site based on the Morvane-A model: (a) labelled scene; (b) simulated UAV LiDAR coloured by height and ROV sonar coloured by signal-to-noise ratio. Model: &ldquo;<a href="https://sketchfab.com/3d-models/none-33fb8915540c4bfdadd440e9af41d2e0">Morvane A &ndash; fictional offshore oil platform</a>&rdquo; by hannes.thurnherr (Sketchfab), licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; converted to a labelled scene, marine growth added, and scanned in OISim. The model is used for non-commercial research only, and neither the model nor data derived from it are distributed.</figcaption>
+    <img src="media/site_morvane.jpg" alt="Morvane-A example site: labeled scene and simulated UAV LiDAR and ROV sonar point clouds">
+    <figcaption><b>Fig. 9.</b> Example site based on the Morvane-A model: (a) labeled scene; (b) simulated UAV LiDAR colored by height and ROV sonar colored by signal-to-noise ratio. Model: &ldquo;<a href="https://sketchfab.com/3d-models/none-33fb8915540c4bfdadd440e9af41d2e0">Morvane A &ndash; fictional offshore oil platform</a>&rdquo; by hannes.thurnherr (Sketchfab), licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; converted to a labeled scene, marine growth added, and scanned in OISim. The model is used for non-commercial research only, and neither the model nor data derived from it are distributed.</figcaption>
   </figure>
 </section>
 
 <section id="segmentation">
   <h2>Application: training data for component segmentation</h2>
-  <p>The analysis of an inspection survey requires each point to be assigned to a structural component, such as a leg, brace, anode, or riser, before members can be measured or compared with the design model. Deep segmentation networks learn this assignment from labelled scans; however, labelled scans of offshore jackets are not publicly available. Therefore, the labelled output of OISim was used to train ResPointNet++ (Yin et al., 2021), a residual point-based network developed for industrial point clouds, with PointNet++ (Qi et al., 2017) as a baseline. Six jackets with 4, 6, or 8 legs, water depths from 30 to 70 m, and four bracing patterns were generated and surveyed with the UAV and sonar missions described above. Each point was labelled as one of 11 classes: leg, brace, anode, conductor/riser, boat landing, deck structure, deck floor, equipment, seabed, sea surface, or sonar artefact. The network was validated on an eight-leg jacket and tested on the four-leg jacket of the case study, which was not used for training or validation. To determine whether the sensor simulation is necessary, the same network was also trained on points sampled directly from the six design models, which represents the common alternative of using design models without a sensor model.</p>
+  <p>The analysis of an inspection survey requires each point to be assigned to a structural component, such as a leg, brace, anode, or riser, before members can be measured or compared with the design model. Deep segmentation networks learn this assignment from labeled scans; however, labeled scans of offshore jackets are not publicly available. Therefore, the labeled output of OISim was used to train ResPointNet++ (Yin et al., 2021), a residual point-based network developed for industrial point clouds, with PointNet++ (Qi et al., 2017) as a baseline. Six jackets with 4, 6, or 8 legs, water depths from 30 to 70 m, and four bracing patterns were generated and surveyed with the UAV and sonar missions described above. Each point was labeled as one of 11 classes: leg, brace, anode, conductor/riser, boat landing, deck structure, deck floor, equipment, seabed, sea surface, or sonar artifact. The network was validated on an eight-leg jacket and tested on the four-leg jacket of the case study, which was not used for training or validation. To determine whether the sensor simulation is necessary, the same network was also trained on points sampled directly from the six design models, which represents the common alternative of using design models without a sensor model.</p>
   <figure class="bleed">
     <img src="media/seg_compare.jpg" alt="Ground truth and predicted component labels on the unseen jacket for the network trained on OISim scans and the network trained on design-model samples">
     <figcaption><b>Fig. 10.</b> Component segmentation of the unseen four-leg jacket: (a) ground truth; (b) ResPointNet++ trained on OISim scans; (c) the same network trained on points sampled from the design models. Sea-surface points are hidden. The design-model-trained network misclassified one-sided sonar views of the legs as boat landing, noisy braces as anodes, and the seabed as braces.</figcaption>
   </figure>
-  <p class="note" style="margin-top:14px"><b>Table 2.</b> Segmentation results on the unseen jacket (mIoU, %). The comparison uses the nine classes that both training sets contain; sea surface and sonar artefacts do not occur in design models.</p>
+  <p class="note" style="margin-top:14px"><b>Table 2.</b> Segmentation results on the unseen jacket (mIoU, %). The comparison uses the nine classes that both training sets contain; sea surface and sonar artifacts do not occur in design models.</p>
   <table>
     <tr><th>Training data</th><th>All points</th><th><span class="tag uav">UAV LiDAR points</span></th><th><span class="tag sonar">ROV sonar points</span></th><th>Design-model samples</th></tr>
     <tr><td><b>OISim scans</b></td><td><b>89.6</b></td><td><b>98.3</b></td><td><b>78.7</b></td><td>84.8</td></tr>
     <tr><td>Design-model samples</td><td>57.6</td><td>91.0</td><td>36.9</td><td><b>96.1</b></td></tr>
   </table>
-  <p style="margin-top:16px">Trained on OISim scans, ResPointNet++ segmented the unseen jacket with an mIoU of 83.4% over all 11 classes and an overall accuracy of 96.2%; legs, braces, conductors, the boat landing, and the decks reached 87&ndash;100% intersection over union, whereas anodes (52%) and sonar artefacts (16%) remained the most difficult classes. PointNet++ reached 82.5%. The network trained on design-model samples performed well on design-model samples (96.1%) but reached only 57.6% on the scan, compared with 89.6% for the scan-trained network. This difference was concentrated in the sonar data, in which each member is observed from one side only and is affected by speckle and registration error. On the Morvane-A site, the jacket was recognised, but the topsides were not, because the generated structures do not contain derricks, cranes, modules, or trussed deck frames; consequently, the variety of the generated topsides, rather than the sensor simulation, limited generalisation to this site.</p>
+  <p style="margin-top:16px">Trained on OISim scans, ResPointNet++ segmented the unseen jacket with an mIoU of 83.4% over all 11 classes and an overall accuracy of 96.2%; legs, braces, conductors, the boat landing, and the decks reached 87&ndash;100% intersection over union, whereas anodes (52%) and sonar artifacts (16%) remained the most difficult classes. PointNet++ reached 82.5%. The network trained on design-model samples performed well on design-model samples (96.1%) but reached only 57.6% on the scan, compared with 89.6% for the scan-trained network. This difference was concentrated in the sonar data, in which each member is observed from one side only and is affected by speckle and registration error. On the Morvane-A site, the jacket was recognized, but the topsides were not, because the generated structures do not contain derricks, cranes, modules, or trussed deck frames; consequently, the variety of the generated topsides, rather than the sensor simulation, limited generalization to this site.</p>
   <div class="stats">
     <div class="stat"><div class="n">83.4%</div><div class="l">mIoU over 11 classes on an unseen jacket, trained on OISim scans only</div></div>
     <div class="stat"><div class="n">89.6 vs 57.6%</div><div class="l">mIoU on the same scan, trained on OISim scans vs design-model samples</div></div>
@@ -283,15 +289,15 @@
   </div>
 
   <h3>Transfer to real industrial LiDAR</h3>
-  <p>Because labelled field scans of offshore jackets are not yet available, the transfer of the features learned from OISim was examined on real laser scans of industrial plant rooms: the PSNet5 dataset, on which ResPointNet++ was originally evaluated (Yin et al., 2021). Its I-beams, rectangular beams, pipes, and tanks share local geometry with jacket members, risers, and topsides. The network trained on OISim scans without elevation input was fine-tuned on one or three labelled real areas and tested on a fourth area, following the split of the original study, and was compared with the same network trained from random initialisation. Geometry was the only input in both cases, and the comparison with one real area was repeated with three random seeds.</p>
+  <p>Because labeled field scans of offshore jackets are not yet available, the transfer of the features learned from OISim was examined on real laser scans of industrial plant rooms: the PSNet5 dataset, on which ResPointNet++ was originally evaluated (Yin et al., 2021). Its I-beams, rectangular beams, pipes, and tanks share local geometry with jacket members, risers, and topsides. The network trained on OISim scans without elevation input was fine-tuned on one or three labeled real areas and tested on a fourth area, following the split of the original study, and was compared with the same network trained from random initialization. Geometry was the only input in both cases, and the comparison with one real area was repeated with three random seeds.</p>
   <figure>
-    <img src="media/seg_transfer.png" alt="Per-class IoU on real industrial LiDAR for the network trained from random initialisation and the network initialised from OISim" loading="lazy">
-    <figcaption><b>Fig. 11.</b> Per-class intersection over union on PSNet5 Area_3 for the network trained from random initialisation and the network initialised from OISim: (a) one labelled real area (mean of three seeds; whiskers show the range); (b) three labelled real areas (one seed).</figcaption>
+    <img src="media/seg_transfer.png" alt="Per-class IoU on real industrial LiDAR for the network trained from random initialization and the network initialized from OISim" loading="lazy">
+    <figcaption><b>Fig. 11.</b> Per-class intersection over union on PSNet5 Area_3 for the network trained from random initialization and the network initialized from OISim: (a) one labeled real area (mean of three seeds; whiskers show the range); (b) three labeled real areas (one seed).</figcaption>
   </figure>
-  <p style="margin-top:16px">With one labelled real area, initialisation from OISim raised the mIoU from 41.0% to 51.4% and the overall accuracy from 63.0% to 73.6%. The weakest initialised run exceeded the best run from random initialisation, and the spread across seeds decreased from 15 to 2.5 points. With three labelled areas, the gain was 1 point (76.7% vs 77.7%), which is within seed variation. In the reverse direction, pre-training on PSNet5 before training on OISim did not improve the segmentation of the unseen jacket (83.3% vs 83.6%). These scores are not directly comparable with the 87% reported in the original study, which used a finer grid, smaller input regions, and a different training schedule. The simulated offshore scans were therefore most useful where real labels were scarce, which is the expected situation for a first offshore survey. However, PSNet5 contains neither offshore structures nor sonar data, so this test provides indirect evidence of transfer to real data rather than a field validation.</p>
+  <p style="margin-top:16px">With one labeled real area, initialization from OISim raised the mIoU from 41.0% to 51.4% and the overall accuracy from 63.0% to 73.6%. The weakest initialized run exceeded the best run from random initialization, and the spread across seeds decreased from 15 to 2.5 points. With three labeled areas, the gain was 1 point (76.7% vs 77.7%), which is within seed variation. In the reverse direction, pre-training on PSNet5 before training on OISim did not improve the segmentation of the unseen jacket (83.3% vs 83.6%). These scores are not directly comparable with the 87% reported in the original study, which used a finer grid, smaller input regions, and a different training schedule. The simulated offshore scans were therefore most useful where real labels were scarce, which is the expected situation for a first offshore survey. However, PSNet5 contains neither offshore structures nor sonar data, so this test provides indirect evidence of transfer to real data rather than a field validation.</p>
   <div class="stats two">
-    <div class="stat"><div class="n">41.0 &rarr; 51.4%</div><div class="l">mIoU on real plant scans with one labelled real area, without vs with OISim initialisation (mean of three seeds)</div></div>
-    <div class="stat"><div class="n">15 &rarr; 2.5</div><div class="l">Spread of mIoU across seeds (points), without vs with OISim initialisation</div></div>
+    <div class="stat"><div class="n">41.0 &rarr; 51.4%</div><div class="l">mIoU on real plant scans with one labeled real area, without vs with OISim initialization (mean of three seeds)</div></div>
+    <div class="stat"><div class="n">15 &rarr; 2.5</div><div class="l">Spread of mIoU across seeds (points), without vs with OISim initialization</div></div>
   </div>
 </section>
 
@@ -301,10 +307,10 @@
   <ul class="lim">
     <li>OISim reproduces the data-capture process of both inspection platforms on the same structure, so that both datasets share one ground truth and every point carries its labels and true position.</li>
     <li>The sonar model reproduced the published statistics of a real BV5000 survey to within approximately 0.5 cm, and the LiDAR scan geometry agreed with HELIOS++ to within 0.5%, which supports the use of the simulator for method evaluation.</li>
-    <li>Ground-truth evaluation exposed a failure mode that field data alone cannot reveal: conventional ICP registration of sonar stations absorbs marine growth into the station pose and therefore underestimates its thickness.</li>
-    <li>Joint growth-aware registration reduced the thickness bias from &minus;19.8 to +8.0 mm and raised the recall of cleaning-limit exceedances from 15% to 75% on the generated jacket, and a comparable reduction in bias was observed on the Morvane-A site.</li>
-    <li>Simulated scans were effective training data for component segmentation: ResPointNet++ trained on six simulated jacket surveys reached 83.4% mIoU on an unseen jacket, whereas training on design-model samples reduced the score on the shared classes from 89.6% to 57.6%, mainly in the sonar data. The sensor simulation is therefore necessary for producing useful training data.</li>
-    <li>Pre-training on simulated scans transferred to real industrial LiDAR: with one labelled real area, initialisation from OISim raised the mIoU from 41% to 51% and reduced the variation across seeds; with three labelled areas, the gain was 1 point.</li>
+    <li>Ground-truth evaluation exposed a failure mode that is difficult to detect from field data alone: conventional ICP registration of sonar stations absorbs marine growth into the station pose and therefore underestimates its thickness.</li>
+    <li>Joint growth-aware registration reduced the thickness bias from &minus;19.8 to +8.0 mm and raised the recall of design-thickness exceedances from 15% to 75% on the generated jacket, and a comparable reduction in bias was observed on the Morvane-A site.</li>
+    <li>Simulated scans were effective training data for component segmentation: ResPointNet++ trained on six simulated jacket surveys reached 83.4% mIoU on an unseen jacket, whereas training on design-model samples reduced the score on the shared classes from 89.6% to 57.6%, mainly in the sonar data. In this test, sampling the design models alone was therefore insufficient, and the sensor simulation was needed to produce useful training data.</li>
+    <li>Pre-training on simulated scans transferred to real industrial LiDAR: with one labeled real area, initialization from OISim raised the mIoU from 41% to 51% and reduced the variation across seeds; with three labeled areas, the gain was 1 point.</li>
     <li>These values are specific to the simulated configurations and should be confirmed with field data before they are used to guide inspection practice.</li>
   </ul>
   <h3>Remarks, limitations, and future work</h3>
@@ -312,15 +318,17 @@
     <li>Validation against real data is limited to one sonar experiment, a short-range survey in fresh water, and the UAV LiDAR has been cross-checked only against another simulator, HELIOS++. Comparison with field data from both sensors is the main priority for future work.</li>
     <li>The LiDAR prism parameters are estimates from HELIOS++ and have not been confirmed against a real Zenmuse L2 point cloud.</li>
     <li>Acoustic material properties, the sonar link-budget reference, and the marine-growth thickness per depth band are assumptions bounded by published sources rather than calibrated values.</li>
-    <li>The sea surface is modelled as flat, without waves or spray; therefore, wave-induced effects on returns near the splash zone are not represented.</li>
+    <li>The sea surface is modeled as flat, without waves or spray; therefore, wave-induced effects on returns near the splash zone are not represented.</li>
     <li>Generated jackets simplify the conductor framing, decks, and topsides. Studies that focus on the topsides require a detailed model, such as the example site above, and the segmentation results on Morvane-A show that more varied generated topsides are needed for training.</li>
+    <li>OISim should not be interpreted as a DT by itself. Within the cyclic DT framework, it mainly contributes to the data-collection and simulation phases by providing labeled survey data with known ground truth for developing the methods on which later phases rely.</li>
+    <li>The sonar model is generic, and a configuration of the Ping360 mechanical scanning sonar is already included. Future work includes adapting the missions and evaluation to BlueROV2-class surveys of submerged structures at legacy well sites, where water is shallow and visibility is limited, and comparing the results with field data collected there.</li>
     <li>The segmentation networks were tested on simulated jacket scans and on real scans of industrial plant rooms; the offshore configurations were trained once each, and transfer to offshore field scans, particularly sonar data, remains to be evaluated.</li>
   </ul>
 </section>
 
 <section>
   <h2>Implementation and interactive front-ends</h2>
-  <p>OISim was implemented in Python, with ray casting performed in Open3D and Embree. The simulator can be operated through three front-ends that share one local HTTP simulation server, so that batch studies, interactive mission design, and visualisation use identical models and data (Fig. 12). In each front-end, the sensor physics is computed by the server; the front-end prepares the mission, displays the robot pose and the points while they are simulated, and loads the finished runs.</p>
+  <p>OISim was implemented in Python, with ray casting performed in Open3D and Embree. The simulator can be operated through three front-ends that share one local HTTP simulation server, so that batch studies, interactive mission design, and visualization use identical models and data (Fig. 12). In each front-end, the sensor physics is computed by the server; the front-end prepares the mission, displays the robot pose and the points while they are simulated, and loads the finished runs.</p>
   <figure>
     <div class="grid3 apps">
       <img src="media/apps/app_cli.png" alt="OISim command-line interface in a terminal" loading="lazy">
@@ -338,17 +346,17 @@
   </figure>
 
   <h3>Unity application</h3>
-  <p>The Unity application places the user beside the structure at full scale, or above a table-top model. Sonar stations and UAV waypoints are placed by pointing at the structure or the seabed, and the survey is then simulated while the robot and its points are shown. The application is designed for a Meta Quest headset through OpenXR and also runs in a desktop mode with keyboard and mouse, which is the mode shown here.</p>
+  <p>The Unity application places the user beside the structure at full scale, or above a table-top model. Sonar stations and UAV waypoints are placed by pointing at the structure or the seabed, and the survey is then simulated while the robot and its points are shown. The application targets a Meta Quest headset through OpenXR; so far, it has been tested only in its desktop mode with keyboard and mouse, which is the mode shown here.</p>
   <figure class="vid">
     <video src="media/apps/app_unity.mp4" poster="media/apps/app_unity.jpg" controls muted playsinline preload="none"></video>
-    <figcaption><b>Video 7.</b> Unity application in desktop mode, operated by scripted keyboard and mouse input: flight to the jacket and below the sea surface, placement of ROV sonar stations, a live survey with the camera following the ROV, recolouring of the result, and a live UAV flight. Robots are shown at true scale; long waits are shown at higher speed, as indicated.</figcaption>
+    <figcaption><b>Video 7.</b> Unity application in desktop mode, operated by scripted keyboard and mouse input: flight to the jacket and below the sea surface, placement of ROV sonar stations, a live survey with the camera following the ROV, recoloring of the result, and a live UAV flight. Robots are shown at true scale; long waits are shown at higher speed, as indicated.</figcaption>
   </figure>
 
   <h3>Blender add-on</h3>
   <p>The Blender add-on represents missions as ordinary, editable objects, runs simulations interactively, and renders figures and videos of the results.</p>
   <figure class="vid">
     <video src="media/apps/app_blender.mp4" poster="media/apps/app_blender.jpg" controls muted playsinline preload="none"></video>
-    <figcaption><b>Video 8.</b> Blender add-on, operated step by step by a script: loading the scene and the sonar survey, scanning three seabed stations with the view following the ROV, recolouring the result, and a live UAV flight followed by the finished run. Long waits are shown at higher speed, as indicated.</figcaption>
+    <figcaption><b>Video 8.</b> Blender add-on, operated step by step by a script: loading the scene and the sonar survey, scanning three seabed stations with the view following the ROV, recoloring the result, and a live UAV flight followed by the finished run. Long waits are shown at higher speed, as indicated.</figcaption>
   </figure>
 </section>
 
@@ -356,25 +364,26 @@
   <h2>References</h2>
   <ul class="refs">
     <li>Bea, R. G., Loch, K., Young, P., et al. (1995). Evaluation of capacities of template-type Gulf of Mexico platforms. <i>Proceedings of the International Offshore and Polar Engineering Conference (ISOPE)</i>.</li>
+    <li>Besl, P. J., &amp; McKay, N. D. (1992). <a href="https://doi.org/10.1109/34.121791">A method for registration of 3-D shapes</a>. <i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i>, 14(2), 239&ndash;256.</li>
+    <li>Chen, Y., &amp; Medioni, G. (1992). <a href="https://doi.org/10.1016/0262-8856(92)90066-C">Object modelling by registration of multiple range images</a>. <i>Image and Vision Computing</i>, 10(3), 145&ndash;155.</li>
+    <li>Choi, W.-S., Olson, D. R., Davis, D., Zhang, M., Racson, A., Bingham, B., McCarrin, M., Vogt, C., &amp; Herman, J. (2021). <a href="https://doi.org/10.3389/frobt.2021.706646">Physics-based modelling and simulation of multibeam echosounder perception for autonomous underwater manipulation</a>. <i>Frontiers in Robotics and AI</i>, 8, 706646.</li>
+    <li>Cie&#347;lak, P. (2019). <a href="https://doi.org/10.1109/OCEANSE.2019.8867434">Stonefish: An advanced open-source simulation tool designed for marine robotics, with a ROS interface</a>. <i>OCEANS 2019 &ndash; Marseille</i>, IEEE.</li>
+    <li>DJI. (n.d.). <a href="https://enterprise.dji.com/zenmuse-l2/specs">Zenmuse L2 specifications</a>. Retrieved December 2026.</li>
     <li>Francois, R. E., &amp; Garrison, G. R. (1982). Sound absorption based on ocean measurements. Part I: Pure water and magnesium sulfate contributions; Part II: Boric acid contribution and equation for total absorption. <i>The Journal of the Acoustical Society of America</i>, 72(3), 896&ndash;907; 72(6), 1879&ndash;1890.</li>
+    <li>Gschwandtner, M., Kwitt, R., Uhl, A., &amp; Pree, W. (2011). <a href="https://doi.org/10.1007/978-3-642-24031-7_20">BlenSor: Blender sensor simulation toolbox</a>. <i>Advances in Visual Computing (ISVC 2011)</i>, Lecture Notes in Computer Science, 6939, 199&ndash;208.</li>
+    <li>Kavraki, L. E., &#352;vestka, P., Latombe, J.-C., &amp; Overmars, M. H. (1996). <a href="https://doi.org/10.1109/70.508439">Probabilistic roadmaps for path planning in high-dimensional configuration spaces</a>. <i>IEEE Transactions on Robotics and Automation</i>, 12(4), 566&ndash;580.</li>
     <li>Mackenzie, K. V. (1981). Nine-term equation for sound speed in the oceans. <i>The Journal of the Acoustical Society of America</i>, 70(3), 807&ndash;812.</li>
+    <li>MCS. (2009). <i>Impact of marine growth on pipeline risers</i>. Technical Assessment Program Project 622, U.S. Bureau of Safety and Environmental Enforcement (citing API RP 2A).</li>
+    <li>Mocialov, B., Eythorsson, E., Parseh, R., Tran, H., &amp; Flovik, V. (2023). <a href="https://arxiv.org/abs/2301.07947">Point cloud data simulation and modelling with Aize Workspace</a>. arXiv:2301.07947.</li>
+    <li>Moisan, E., Charbonnier, P., Foucher, P., Grussenmeyer, P., &amp; Guillemin, S. (2018). <a href="https://doi.org/10.3390/rs10091395">Evaluating a static multibeam sonar scanner for 3D surveys in confined underwater environments</a>. <i>Remote Sensing</i>, 10(9), 1395.</li>
     <li>Moisan, E., Charbonnier, P., Foucher, P., Grussenmeyer, P., Guillemin, S., Samat, O., &amp; Pag&egrave;s, C. (2016). <a href="https://doi.org/10.5194/isprs-archives-XLI-B5-541-2016">Assessment of a static multibeam sonar scanner for 3D surveying in confined subaquatic environments</a>. <i>The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences</i>, XLI-B5, 541&ndash;548.</li>
-    <li>Moisan, E., et al. (2018). <a href="https://doi.org/10.3390/rs10091395">Evaluating a static multibeam sonar scanner for 3D surveys in confined underwater environments</a>. <i>Remote Sensing</i>, 10(9), 1395.</li>
+    <li>Nuraliyev, S., &amp; Luleci, F. (2026). <a href="https://doi.org/10.1016/j.iintel.2026.100229">Physics-informed reality modeling: Behavior-aware reality capture representation of civil infrastructure</a>. <i>Journal of Infrastructure Intelligence and Resilience</i>, 5(3), 100229.</li>
+    <li>Potokar, E., Lay, K., Norman, K., Benham, D., Neilsen, T., Kaess, M., &amp; Mangelson, J. G. (2022). <a href="https://doi.org/10.1109/IROS47612.2022.9981119">HoloOcean: Realistic sonar simulation</a>. <i>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</i>, 8450&ndash;8456.</li>
     <li>Qi, C. R., Yi, L., Su, H., &amp; Guibas, L. J. (2017). <a href="https://arxiv.org/abs/1706.02413">PointNet++: Deep hierarchical feature learning on point sets in a metric space</a>. <i>Advances in Neural Information Processing Systems</i>, 30.</li>
-    <li>Winiwarter, L., et al. (2022). <a href="https://arxiv.org/abs/2101.09154">Virtual laser scanning with HELIOS++: A novel take on ray tracing-based simulation of topographic full-waveform 3D laser scanning</a>. <i>Remote Sensing of Environment</i>, 269, 112772.</li>
+    <li>Teledyne Marine. (n.d.). <i>BlueView BV5000 3D multibeam scanning sonar</i> [Datasheet].</li>
+    <li>Winiwarter, L., Esmor&iacute;s Pena, A. M., Weiser, H., Anders, K., Mart&iacute;nez S&aacute;nchez, J., Searle, M., &amp; H&ouml;fle, B. (2022). <a href="https://doi.org/10.1016/j.rse.2021.112772">Virtual laser scanning with HELIOS++: A novel take on ray tracing-based simulation of topographic full-waveform 3D laser scanning</a>. <i>Remote Sensing of Environment</i>, 269, 112772.</li>
     <li>Yin, C., Wang, B., Gan, V. J. L., Wang, M., &amp; Cheng, J. C. P. (2021). <a href="https://doi.org/10.1016/j.autcon.2021.103874">Automated semantic segmentation of industrial point clouds using ResPointNet++</a>. <i>Automation in Construction</i>, 130, 103874.</li>
   </ul>
-</section>
-
-<section>
-  <h2>BibTeX</h2>
-<pre id="bib"><button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bibtext').innerText);this.innerText='Copied'">Copy</button><code id="bibtext">@misc{ayembilla2026oisim,
-  author       = {Ayembilla, Festus B.},
-  title        = {{OISim}: Physics-Based Simulation of {UAV} {LiDAR} and {ROV} Sonar
-                  Inspection of Offshore Jacket Platforms},
-  year         = {2026},
-  howpublished = {\url{https://fes-ay.github.io/oisim/}}
-}</code></pre>
 </section>
 
 </main>
