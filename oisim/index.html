@@ -299,6 +299,29 @@
     <img src="media/site_morvane.jpg" alt="Morvane-A example site: labeled scene and simulated UAV LiDAR and ROV sonar point clouds">
     <figcaption><b>Fig. 9.</b> Example site based on the Morvane-A model: (a) labeled scene; (b) simulated UAV LiDAR colored by height and ROV sonar colored by signal-to-noise ratio. Model: &ldquo;<a href="https://sketchfab.com/3d-models/none-33fb8915540c4bfdadd440e9af41d2e0">Morvane A &ndash; fictional offshore oil platform</a>&rdquo; by hannes.thurnherr (Sketchfab), licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; converted to a labeled scene, marine growth added, and scanned in OISim. The model is used for non-commercial research only, and neither the model nor data derived from it are distributed.</figcaption>
   </figure>
+
+  <h3>Six third-party platforms</h3>
+  <p>To examine whether the survey simulation generalizes beyond fixed jackets, the same survey procedure was applied to six openly available platform models of three types: two fixed jacket platforms, two jack-up rigs, and two semi-submersible drilling rigs (Fig. 10 and Video 6). Each model was converted into a labeled scene with a common set of 13 component classes, from the support structure (jacket, jack-up leg, or hull) to the topside cranes, drilling derrick, buildings, and flare. Two models without usable part names were labeled with geometric rules, and the scale and water depth were assumed where a model did not define them. Each platform was then surveyed with four UAV orbits at heights set relative to its main deck and with a ring of sonar stations around its support structure. The ROV was landed or clamped on the jacket and jack-up legs, whereas it hovered beside the hulls of the floating rigs, which offer no seabed or leg to rest on.</p>
+  <figure class="bleed">
+    <img src="media/sf_sites.jpg" alt="Simulated UAV LiDAR and ROV sonar point clouds of six third-party platform models colored by component class" loading="lazy">
+    <figcaption><b>Fig. 10.</b> Simulated UAV LiDAR and ROV sonar point clouds of six third-party platform models, colored by component class: (a, d) fixed jacket platforms; (b, c) jack-up rigs; (e, f) semi-submersible drilling rigs. Sea-surface returns and sonar artifacts are hidden. Models (Sketchfab): (a) &ldquo;<a href="https://sketchfab.com/3d-models/none-33fb8915540c4bfdadd440e9af41d2e0">Morvane A &ndash; fictional offshore oil platform</a>&rdquo; by hannes.thurnherr, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; (b) &ldquo;<a href="https://sketchfab.com/3d-models/none-c70cb815d9f84dff8be9d17bd3781a79">Halvar 3 &ndash; fictional jack-up drilling rig</a>&rdquo; by hannes.thurnherr, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; (c) &ldquo;<a href="https://sketchfab.com/3d-models/none-a0889cd4ce93464eaf62f6428fceccb6">BMC Pacific Class 400 Cantilever Jack-up rig</a>&rdquo; by Junaid, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; (d) &ldquo;<a href="https://sketchfab.com/3d-models/small-oil-rig-low-poly-a7abdb8297254a0aa17a2b50530c2515">Small Oil Rig | Low-Poly</a>&rdquo; by Splash5737, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; (e) &ldquo;<a href="https://sketchfab.com/3d-models/deepwater-horizon-oil-platform-800cec2552164d6682e556742f024344">Deepwater Horizon Oil Platform</a>&rdquo; by Alex Reeves, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; (f) &ldquo;<a href="https://sketchfab.com/3d-models/none-aa0d718c93314e47969dc53ba04ccb6d">Industrial Oil rig</a>&rdquo; by Lenoxstar, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: converted to labeled scenes (labels of (d) and (e) assigned by geometric rules; (d) and (e) rescaled; water depths of (d)&ndash;(f) assumed) and scanned in OISim. The models are used for non-commercial research only, and neither the models nor data derived from them are distributed.</figcaption>
+  </figure>
+  <figure class="vid bleed" style="margin-top:18px">
+    <video src="media/sf_sites.mp4" poster="media/sf_sites_poster.jpg" autoplay muted loop playsinline controls preload="none"></video>
+    <figcaption><b>Video 6.</b> The six simulated platforms of Fig. 10 in a turntable view (same data and colors).</figcaption>
+  </figure>
+  <p class="note" style="margin-top:14px"><b>Table 2.</b> Survey results for the six platforms, all simulated with the same procedure and without marine growth. Sonar error is given at the navigated pose and after ideal registration of each station. *Assumed water depth.</p>
+  <table>
+    <tr><th>Platform</th><th>Type</th><th>Water depth (m)</th><th><span class="tag uav">UAV returns (M)</span></th><th><span class="tag uav">UAV 3D RMSE (cm)</span></th><th><span class="tag sonar">Sonar stations</span></th><th><span class="tag sonar">Sonar points (M)</span></th><th><span class="tag sonar">Sonar RMSE (cm)</span></th></tr>
+    <tr><td>(a) Morvane-A</td><td>Fixed jacket</td><td>40</td><td>16.3</td><td>8.2</td><td>30, landed/clamped</td><td>2.24</td><td>33.8 / 6.2</td></tr>
+    <tr><td>(b) Halvar-3</td><td>Jack-up</td><td>88</td><td>17.7</td><td>7.9</td><td>50, landed/clamped</td><td>1.69</td><td>28.7 / 7.3</td></tr>
+    <tr><td>(c) BMC Pacific Class 400</td><td>Jack-up</td><td>75</td><td>15.7</td><td>7.5</td><td>50, landed/clamped</td><td>1.86</td><td>32.5 / 5.8</td></tr>
+    <tr><td>(d) Small Oil Rig</td><td>Fixed jacket</td><td>14*</td><td>13.4</td><td>7.6</td><td>30, landed/clamped</td><td>2.90</td><td>33.7 / 3.5</td></tr>
+    <tr><td>(e) Deepwater Horizon diorama</td><td>Semi-submersible</td><td>60*</td><td>18.6</td><td>7.0</td><td>20, hovering</td><td>1.14</td><td>40.6 / 14.4</td></tr>
+    <tr><td>(f) Industrial Oil rig</td><td>Semi-submersible</td><td>60*</td><td>14.6</td><td>7.2</td><td>20, hovering</td><td>0.64</td><td>47.3 / 17.8</td></tr>
+  </table>
+  <p style="margin-top:16px">The UAV LiDAR error ranged from 7.0 to 8.2 cm RMSE on all six platforms, so the type and complexity of the topsides did not change the accuracy of the airborne survey. For the sonar, the error after ideal registration was 3.5&ndash;7.3 cm for stations landed or clamped on the structure but 14.4&ndash;17.8 cm for hovering stations, because the ROV moves while it scans and a rigid registration of each station cannot remove this motion. Hovering stations also produced fewer points, as the hull of a floating rig offers only one large surface near the sea surface. After subsampling to a 6 cm grid, each platform provided 8&ndash;11 M labeled points, with every component class represented in at least two platforms.</p>
+
 </section>
 
 <section id="segmentation">
@@ -306,9 +329,9 @@
   <p>The analysis of an inspection survey requires each point to be assigned to a structural component, such as a leg, brace, anode, or riser, before members can be measured or compared with the design model. Deep segmentation networks learn this assignment from labeled scans; however, labeled scans of offshore jackets are not publicly available. Therefore, the labeled output of OISim was used to train ResPointNet++ (Yin et al., 2021), a residual point-based network developed for industrial point clouds, with PointNet++ (Qi et al., 2017) as a baseline. Six jackets with 4, 6, or 8 legs, water depths from 30 to 70 m, and four bracing patterns were generated and surveyed with the UAV and sonar missions described above. Each point was labeled as one of 11 classes: leg, brace, anode, conductor/riser, boat landing, deck structure, deck floor, equipment, seabed, sea surface, or sonar artifact. The network was validated on an eight-leg jacket and tested on the four-leg jacket of the case study, which was not used for training or validation. To determine whether the sensor simulation is necessary, the same network was also trained on points sampled directly from the six design models, which represents the common alternative of using design models without a sensor model.</p>
   <figure class="bleed">
     <img src="media/seg_compare.jpg" alt="Ground truth and predicted component labels on the unseen jacket for the network trained on OISim scans and the network trained on design-model samples">
-    <figcaption><b>Fig. 10.</b> Component segmentation of the unseen four-leg jacket: (a) ground truth; (b) ResPointNet++ trained on OISim scans; (c) the same network trained on points sampled from the design models. Sea-surface points are hidden. The design-model-trained network misclassified one-sided sonar views of the legs as boat landing, noisy braces as anodes, and the seabed as braces.</figcaption>
+    <figcaption><b>Fig. 11.</b> Component segmentation of the unseen four-leg jacket: (a) ground truth; (b) ResPointNet++ trained on OISim scans; (c) the same network trained on points sampled from the design models. Sea-surface points are hidden. The design-model-trained network misclassified one-sided sonar views of the legs as boat landing, noisy braces as anodes, and the seabed as braces.</figcaption>
   </figure>
-  <p class="note" style="margin-top:14px"><b>Table 2.</b> Segmentation results on the unseen jacket (mIoU, %). The comparison uses the nine classes that both training sets contain; sea surface and sonar artifacts do not occur in design models.</p>
+  <p class="note" style="margin-top:14px"><b>Table 3.</b> Segmentation results on the unseen jacket (mIoU, %). The comparison uses the nine classes that both training sets contain; sea surface and sonar artifacts do not occur in design models.</p>
   <table>
     <tr><th>Training data</th><th>All points</th><th><span class="tag uav">UAV LiDAR points</span></th><th><span class="tag sonar">ROV sonar points</span></th><th>Design-model samples</th></tr>
     <tr><td><b>OISim scans</b></td><td><b>89.6</b></td><td><b>98.3</b></td><td><b>78.7</b></td><td>84.8</td></tr>
@@ -326,7 +349,7 @@
   <p>Because labeled field scans of offshore jackets are not yet available, the transfer of the features learned from OISim was examined on real laser scans of industrial plant rooms: the PSNet5 dataset, on which ResPointNet++ was originally evaluated (Yin et al., 2021). Its I-beams, rectangular beams, pipes, and tanks share local geometry with jacket members, risers, and topsides. The network trained on OISim scans without elevation input was fine-tuned on one or three labeled real areas and tested on a fourth area, following the split of the original study, and was compared with the same network trained from random initialization. Geometry was the only input in both cases, and the comparison with one real area was repeated with three random seeds.</p>
   <figure>
     <img src="media/seg_transfer.png" alt="Per-class IoU on real industrial LiDAR for the network trained from random initialization and the network initialized from OISim" loading="lazy">
-    <figcaption><b>Fig. 11.</b> Per-class intersection over union on PSNet5 Area_3 for the network trained from random initialization and the network initialized from OISim: (a) one labeled real area (mean of three seeds; whiskers show the range); (b) three labeled real areas (one seed).</figcaption>
+    <figcaption><b>Fig. 12.</b> Per-class intersection over union on PSNet5 Area_3 for the network trained from random initialization and the network initialized from OISim: (a) one labeled real area (mean of three seeds; whiskers show the range); (b) three labeled real areas (one seed).</figcaption>
   </figure>
   <p style="margin-top:16px">With one labeled real area, initialization from OISim raised the mIoU from 41.0% to 51.4% and the overall accuracy from 63.0% to 73.6%. The weakest initialized run exceeded the best run from random initialization, and the spread across seeds decreased from 15 to 2.5 points. With three labeled areas, the gain was 1 point (76.7% vs 77.7%), which is within seed variation. In the reverse direction, pre-training on PSNet5 before training on OISim did not improve the segmentation of the unseen jacket (83.3% vs 83.6%). These scores are not directly comparable with the 87% reported in the original study, which used a finer grid, smaller input regions, and a different training schedule. The simulated offshore scans were therefore most useful where real labels were scarce, which is the expected situation for a first offshore survey. However, PSNet5 contains neither offshore structures nor sonar data, so this test provides indirect evidence of transfer to real data rather than a field validation.</p>
   <div class="stats two">
@@ -343,6 +366,7 @@
     <li>The sonar model reproduced the published statistics of a real BV5000 survey to within approximately 0.5 cm, and the LiDAR scan geometry agreed with HELIOS++ to within 0.5%, which supports the use of the simulator for method evaluation.</li>
     <li>Ground-truth evaluation exposed a failure mode that is difficult to detect from field data alone: conventional ICP registration of sonar stations absorbs marine growth into the station pose and therefore underestimates its thickness.</li>
     <li>Joint growth-aware registration reduced the thickness bias from &minus;19.8 to +8.0 mm and raised the recall of design-thickness exceedances from 15% to 75% on the generated jacket, and a comparable reduction in bias was observed on the Morvane-A site.</li>
+    <li>The same survey procedure applied to six third-party platforms of three types (fixed jacket, jack-up, and semi-submersible) gave a UAV LiDAR error of 7.0&ndash;8.2 cm RMSE on every platform, whereas hovering sonar stations beside floating hulls produced two to three times the error of stations landed or clamped on the structure.</li>
     <li>Simulated scans were effective training data for component segmentation: ResPointNet++ trained on six simulated jacket surveys reached 83.4% mIoU on an unseen jacket, whereas training on design-model samples reduced the score on the shared classes from 89.6% to 57.6%, mainly in the sonar data. In this test, sampling the design models alone was therefore insufficient, and the sensor simulation was needed to produce useful training data.</li>
     <li>Pre-training on simulated scans transferred to real industrial LiDAR: with one labeled real area, initialization from OISim raised the mIoU from 41% to 51% and reduced the variation across seeds; with three labeled areas, the gain was 1 point.</li>
     <li>These values are specific to the simulated configurations and should be confirmed with field data before they are used to guide inspection practice.</li>
@@ -362,35 +386,35 @@
 
 <section id="implementation">
   <h2>Implementation and interactive front-ends</h2>
-  <p>OISim was implemented in Python, with ray casting performed in Open3D and Embree. The simulator can be operated through three front-ends that share one local HTTP simulation server, so that batch studies, interactive mission design, and visualization use identical models and data (Fig. 12). In each front-end, the sensor physics is computed by the server; the front-end prepares the mission, displays the robot pose and the points while they are simulated, and loads the finished runs.</p>
+  <p>OISim was implemented in Python, with ray casting performed in Open3D and Embree. The simulator can be operated through three front-ends that share one local HTTP simulation server, so that batch studies, interactive mission design, and visualization use identical models and data (Fig. 13). In each front-end, the sensor physics is computed by the server; the front-end prepares the mission, displays the robot pose and the points while they are simulated, and loads the finished runs.</p>
   <figure>
     <div class="grid3 apps">
       <img src="media/apps/app_cli.png" alt="OISim command-line interface in a terminal" loading="lazy">
       <img src="media/apps/app_unity.jpg" alt="OISim Unity application in desktop mode" loading="lazy">
       <img src="media/apps/app_blender.jpg" alt="OISim Blender add-on with the sidebar panel" loading="lazy">
     </div>
-    <figcaption><b>Fig. 12.</b> The three front-ends of OISim: (a) command-line interface; (b) Unity application in desktop mode; (c) Blender add-on.</figcaption>
+    <figcaption><b>Fig. 13.</b> The three front-ends of OISim: (a) command-line interface; (b) Unity application in desktop mode; (c) Blender add-on.</figcaption>
   </figure>
 
   <h3>Command-line interface</h3>
   <p>The command-line interface plans, simulates, and evaluates missions from JSON configuration files. It was used for the batch studies, the sensitivity analyses, and the figures of this study.</p>
   <figure class="vid">
     <video src="media/apps/app_cli.mp4" poster="media/apps/app_cli.png" controls muted playsinline preload="none"></video>
-    <figcaption><b>Video 6.</b> Command-line session on the generated jacket: a UAV LiDAR orbit mission (5.4 M returns in 60 s) and a three-station ROV sonar survey. The commands and their output were recorded as run; silent waits are shortened, and the clock shows the real elapsed time.</figcaption>
+    <figcaption><b>Video 7.</b> Command-line session on the generated jacket: a UAV LiDAR orbit mission (5.4 M returns in 60 s) and a three-station ROV sonar survey. The commands and their output were recorded as run; silent waits are shortened, and the clock shows the real elapsed time.</figcaption>
   </figure>
 
   <h3>Unity application</h3>
   <p>The Unity application places the user beside the structure at full scale, or above a table-top model. Sonar stations and UAV waypoints are placed by pointing at the structure or the seabed, and the survey is then simulated while the robot and its points are shown. The application targets a Meta Quest headset through OpenXR; so far, it has been tested only in its desktop mode with keyboard and mouse, which is the mode shown here.</p>
   <figure class="vid">
     <video src="media/apps/app_unity.mp4" poster="media/apps/app_unity.jpg" controls muted playsinline preload="none"></video>
-    <figcaption><b>Video 7.</b> Unity application in desktop mode, operated by scripted keyboard and mouse input: flight to the jacket and below the sea surface, placement of ROV sonar stations, a live survey with the camera following the ROV, recoloring of the result, and a live UAV flight. Robots are shown at true scale; long waits are shown at higher speed, as indicated.</figcaption>
+    <figcaption><b>Video 8.</b> Unity application in desktop mode, operated by scripted keyboard and mouse input: flight to the jacket and below the sea surface, placement of ROV sonar stations, a live survey with the camera following the ROV, recoloring of the result, and a live UAV flight. Robots are shown at true scale; long waits are shown at higher speed, as indicated.</figcaption>
   </figure>
 
   <h3>Blender add-on</h3>
   <p>The Blender add-on represents missions as ordinary, editable objects, runs simulations interactively, and renders figures and videos of the results.</p>
   <figure class="vid">
     <video src="media/apps/app_blender.mp4" poster="media/apps/app_blender.jpg" controls muted playsinline preload="none"></video>
-    <figcaption><b>Video 8.</b> Blender add-on, operated step by step by a script: loading the scene and the sonar survey, scanning three seabed stations with the view following the ROV, recoloring the result, and a live UAV flight followed by the finished run. Long waits are shown at higher speed, as indicated.</figcaption>
+    <figcaption><b>Video 9.</b> Blender add-on, operated step by step by a script: loading the scene and the sonar survey, scanning three seabed stations with the view following the ROV, recoloring the result, and a live UAV flight followed by the finished run. Long waits are shown at higher speed, as indicated.</figcaption>
   </figure>
 </section>
 
@@ -423,7 +447,7 @@
 </main>
 
 <footer class="wrap">
-  All figures and videos were rendered from the simulator. The case study uses a parametrically generated jacket (own geometry). The example site uses &ldquo;Morvane A &ndash; fictional offshore oil platform&rdquo; by hannes.thurnherr (Sketchfab), licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, with the changes stated in Fig. 9.
+  All figures and videos were rendered from the simulator. The case study uses a parametrically generated jacket (own geometry). The example sites use six third-party models from Sketchfab, credited with their licenses and changes in Fig. 9 and Fig. 10.
   Vehicle models are generic illustrations and are drawn enlarged in overview images. Icons: <a href="https://tabler.io/icons">Tabler Icons</a> (MIT). The source code is not public at present.
 </footer>
 
