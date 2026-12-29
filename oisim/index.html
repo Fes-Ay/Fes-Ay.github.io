@@ -66,9 +66,43 @@
   a { color: var(--sonar); }
   @media (max-width: 820px) { .grid2, .grid4, .stats, .cards { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .grid2, .grid3, .grid4, .stats, .cards { grid-template-columns: 1fr; } body { font-size: 17px; } }
+  /* floating section menu */
+  section[id], h3[id] { scroll-margin-top: 72px; }
+  .floatnav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(255,255,255,.94);
+              -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+              box-shadow: 0 2px 10px rgba(0,0,0,.06); transform: translateY(-110%); transition: transform .25s ease; }
+  .floatnav.show { transform: none; }
+  .floatnav .in { max-width: 1280px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 6px;
+                  overflow-x: auto; scrollbar-width: none; }
+  .floatnav .in::-webkit-scrollbar { display: none; }
+  .floatnav .brand { font-weight: 800; color: var(--navy); text-decoration: none; margin-right: 8px; white-space: nowrap; font-size: 16px; }
+  .floatnav a.lk { white-space: nowrap; text-decoration: none; color: var(--ink); font-size: 15px; font-weight: 600;
+                   padding: 6px 12px; border-radius: 999px; }
+  .floatnav a.lk:hover { background: var(--soft); }
+  .floatnav a.lk.on { background: var(--ink); color: #fff; }
+  .floatnav .top { margin-left: auto; }
+  @media (max-width: 820px) { .floatnav .brand { display: none; } .floatnav .top { margin-left: 0; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .floatnav { transition: none; } }
 </style>
 </head>
 <body>
+
+<nav class="floatnav" id="floatnav" aria-label="Sections">
+  <div class="in">
+    <a class="brand" href="#">OISim</a>
+    <a class="lk" href="#abstract">Abstract</a>
+    <a class="lk" href="#contributions">Contributions</a>
+    <a class="lk" href="#framework">Framework</a>
+    <a class="lk" href="#platforms">Missions</a>
+    <a class="lk" href="#method">Method</a>
+    <a class="lk" href="#results">Results</a>
+    <a class="lk" href="#sites">Sites</a>
+    <a class="lk" href="#segmentation">Segmentation</a>
+    <a class="lk" href="#conclusions">Conclusions</a>
+    <a class="lk" href="#references">References</a>
+    <a class="lk top" href="#" title="Back to top" aria-label="Back to top">&uarr; Top</a>
+  </div>
+</nav>
 
 <header class="wrap">
   <div class="eyebrow">OISim (Offshore Inspection Simulator) &middot; research prototype</div>
@@ -107,7 +141,7 @@
   </div>
 </section>
 
-<section>
+<section id="abstract">
   <h2>Abstract</h2>
   <div class="abstract">
     <p>Inspection of offshore jacket platforms combines an aerial survey of the topsides and splash zone with a subsea survey of the submerged structure. Methods that plan these surveys, register their data, and measure inspection quantities such as marine-growth thickness must be evaluated against ground truth. However, field surveys rarely provide such ground truth, and labeled offshore point clouds remain scarce. To address this need, this study proposes the Offshore Inspection Simulator (OISim), which simulates the data-capture process of Unmanned Aerial Vehicle (UAV) Light Detection and Ranging (LiDAR) and Remotely Operated Vehicle (ROV) sonar, rather than sampling the design model, and labels every point with its class, true position, and error. The sonar model reproduced the published statistics of a real 3D sonar survey to within approximately 0.5 cm, and the LiDAR scan geometry agreed with the HELIOS++ simulator to within 0.5%. On a generated Gulf of Mexico jacket with marine growth, conventional Iterative Closest Point (ICP) registration of the sonar stations biased the growth thickness by &minus;20 mm, whereas a joint growth-aware registration reduced the bias to +8 mm. When used as training data, the simulated scans enabled a ResPointNet++ network to segment an unseen jacket with a mean intersection over union (mIoU) of 83%, and pre-training on them raised the mIoU on real industrial LiDAR from 41% to 51% when labeled real data were scarce. Overall, OISim provides a ground-truth testbed for developing and evaluating offshore inspection methods before field deployment.</p>
@@ -135,7 +169,7 @@
   <p>This study aims to develop and evaluate a simulator that provides ground-truth-labeled UAV LiDAR and ROV sonar data of offshore jacket platforms. The scope of the present evaluation is limited to fixed template jackets, one LiDAR class (Zenmuse L2), and one sonar class (BV5000-type mechanical 3D scanner), applied to generated and openly available structure models; no physical platform was surveyed. The reported values should therefore be interpreted as case-specific results for the simulated configurations rather than as general performance figures of the sensors or methods.</p>
 </section>
 
-<section>
+<section id="framework">
   <h2>OISim framework</h2>
   <p>OISim is organized in five stages (Fig. 2). First, a scene defines the labeled geometry of the structure, including marine growth and anomalies. Second, mission planning converts inspection requirements into a UAV flight path and a set of ROV sonar stations. Third, sensing reproduces the scan pattern, physics, and navigation errors of each sensor along these missions. Fourth, every point is stored with its labels and ground truth. Finally, the evaluation stage compares the output with ground truth to quantify coverage, registration accuracy, marine-growth thickness, and anomaly detection. Each stage is configured through a JSON file, and a local HTTP server exposes the same simulator to a Unity VR application and a Blender add-on.</p>
   <figure class="bleed">
@@ -326,7 +360,7 @@
   </ul>
 </section>
 
-<section>
+<section id="implementation">
   <h2>Implementation and interactive front-ends</h2>
   <p>OISim was implemented in Python, with ray casting performed in Open3D and Embree. The simulator can be operated through three front-ends that share one local HTTP simulation server, so that batch studies, interactive mission design, and visualization use identical models and data (Fig. 12). In each front-end, the sensor physics is computed by the server; the front-end prepares the mission, displays the robot pose and the points while they are simulated, and loads the finished runs.</p>
   <figure>
@@ -393,5 +427,32 @@
   Vehicle models are generic illustrations and are drawn enlarged in overview images. Icons: <a href="https://tabler.io/icons">Tabler Icons</a> (MIT). The source code is not public at present.
 </footer>
 
+<script>
+(function () {
+  var nav = document.getElementById('floatnav'), head = document.querySelector('header .buttons');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a.lk[href^="#"]:not(.top)'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  function update() {
+    nav.classList.toggle('show', head.getBoundingClientRect().bottom < 0);
+    var y = window.scrollY + 90, cur = null;
+    secs.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+    // sections without a menu entry highlight the entry before them
+    var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
+    while (cur && ids.indexOf(cur) < 0) { var i = secs.findIndex(function (s) { return s.id === cur; }); cur = i > 0 ? secs[i - 1].id : null; }
+    links.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      a.classList.toggle('on', on);
+      if (on && nav.classList.contains('show')) {
+        var box = nav.querySelector('.in'), l = a.offsetLeft, r = l + a.offsetWidth;
+        if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollLeft = l - 40;
+      }
+    });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+</script>
 </body>
 </html>
